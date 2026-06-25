@@ -1,0 +1,62 @@
+from models.Meal import Meal
+from extensions import db
+from datetime import datetime
+from services.PlanMealServices import PlanMealServices
+
+
+class MealServices:
+    @staticmethod
+    def get_meal_by_id(id):
+        return Meal.query.get(id)
+    
+    @staticmethod
+    def get_all_meals():
+        return Meal.query.all()
+    
+    @staticmethod
+    def add_meal(name , dietary_type):
+        meal = Meal(
+            Name = name,
+            DietaryType  = dietary_type,
+            Description = " ",
+            CreatedAt = datetime.utcnow(),
+
+        )
+
+        db.session.add(meal)
+        db.session.commit()
+
+        return meal
+
+    @staticmethod 
+    def edit_meal (id , name , dietary_type ):
+        meal = MealServices.get_meal_by_id(id)
+
+        if meal is None :
+            return False
+        
+        meal.Name = name 
+        meal.DietaryType = dietary_type
+
+        db.session.commit()
+
+        return True
+    
+
+    @staticmethod 
+    def delete_meal (meal_id):
+        meal = MealServices.get_meal_by_id(meal_id)
+
+        if meal is None:
+            return None
+        
+        meal_plans = PlanMealServices.get_meal_plans_using_meal(meal_id)
+
+        if meal_plans:
+            return meal_plans
+        
+        db.session.delete(meal)
+        db.session.commit()
+
+        return True
+
