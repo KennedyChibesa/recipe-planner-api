@@ -3,59 +3,82 @@ from services.MealSerivices import MealServices
 
 meals_bp = Blueprint("meals", __name__)
 
+#tested
 @meals_bp.route("/getallmeals", methods=["GET"])
 def get_all():
     meals= MealServices.get_all_meals()
-    return render_template("",meals = meals )
-   
+    return jsonify([
+        {
+            "id": m.MealId,
+            "name": m.Name,
+            "dietaryType": m.DietaryType
+        }
+        for m in meals
+    ])
 @meals_bp.route("/<int:id>/deletemeal", methods=["DELETE"])
 def delete_meal(id):
     deleted = MealServices.delete_meal(id)
 
-    if deleted is True:
-        return render_template("")
+    if deleted is None:
+        return jsonify([{"message" : "meal not found"}])
     
-    if deleted is False:
-        return render_template()
-    
-    
-    return render_template("", meal_plan = deleted ) 
+    return jsonify([{"message" : "meal deleted successfully"}])
+
 
 @meals_bp.route("/<int:id>/editmeal" , methods=['GET','POST'])
 def edit_meal (id):
     meal = MealServices.get_meal_by_id(id)
 
     if meal is None:
-        return redirect("")
+        return jsonify([{"message" : "meal not found"}])
 
     if request.method=='POST':
         updated_meal_details = request.form 
-        name = updated_meal_details.get("name")
-        dietaryType = updated_meal_details.get("dietarytype")
+        name = updated_meal_details.get("MealName")
+        dietaryType = updated_meal_details.get("DietaryType")
 
         if not name or not dietaryType:
-            return render_template("")
-        
+             return jsonify([{"message" : "name or dietarytype missing "}])
+ 
         result = MealServices.edit_meal(id,name,dietaryType)
 
-        if result is False:
-            return render_template("")
-        
-        
-        return redirect("")
+        if result is None:
+            return jsonify([{"message" : "meal not found"}])
 
-    return render_template("", meal = meal)
+        return jsonify([
+            {
+                "id": meal.MealId,
+                "name": meal.Name,
+                "dietaryType": meal.DietaryType
+            }
+        ])
+    
+    return jsonify([
+            {
+                "id": meal.MealId,
+                "name": meal.Name,
+                "dietaryType": meal.DietaryType
+            }
+        ])
+    
 
-@meals_bp.route("/createmeal", methonds=['POST'])
+
+@meals_bp.route("/createmeal", methods=['POST'])
 def create_meal():
     meal_details = request.form
     meal_name = meal_details.get("MealName")
     dietary_type = meal_details.get("DietaryType")
 
     if not meal_name or not dietary_type :
-        return redirect("")
+        return 
     
-    MealServices.add_meal(meal_name,dietary_type)
+    m = MealServices.add_meal(meal_name,dietary_type)
 
-    return render_template("")
+    return jsonify([
+        {
+            "id": m.MealId,
+            "name": m.Name,
+            "dietaryType": m.DietaryType
+        }
+    ])
     

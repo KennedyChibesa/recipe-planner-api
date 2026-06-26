@@ -38,7 +38,7 @@ def delete_meal_plan(meal_plan_id):
     return render_template()
 
 
-@meal_plan_bp.route("<int:meal_plan_id/editmealplan" , methods = ["POST","GET"])
+@meal_plan_bp.route("<int:meal_plan_id>/editmealplan" , methods = ["POST","GET"])
 def edit_meal_plan(meal_plan_id):
     meal_plan = MealPlanServices.get_meal_plan_by_id(meal_plan_id)
     if request.method == "Post":

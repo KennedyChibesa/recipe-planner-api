@@ -1,7 +1,6 @@
 from models.Meal import Meal
 from extensions import db
 from datetime import datetime
-from services.PlanMealServices import PlanMealServices
 
 
 class MealServices:
@@ -33,18 +32,19 @@ class MealServices:
         meal = MealServices.get_meal_by_id(id)
 
         if meal is None :
-            return False
+            return None
         
         meal.Name = name 
         meal.DietaryType = dietary_type
 
         db.session.commit()
 
-        return True
+        return meal
     
 
     @staticmethod 
     def delete_meal (meal_id):
+        from services.PlanMealServices import PlanMealServices
         meal = MealServices.get_meal_by_id(meal_id)
 
         if meal is None:

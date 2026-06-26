@@ -9,7 +9,7 @@ def get_all_plan_meal():
 
     return render_template("", plan_meal=plan_meal)
 
-@plan_meal_bp.route("/<int:plan_meal_id/deleteplanmeal", methods=["DELETE"])
+@plan_meal_bp.route("/<int:plan_meal_id>/deleteplanmeal", methods=["DELETE"])
 def delete_plan_meal (plan_meal_id):
     is_deleted = PlanMealServices.delete_plan_meal(plan_meal_id)
 

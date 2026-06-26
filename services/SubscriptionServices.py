@@ -1,4 +1,4 @@
-from MealPlanServices import MealPlanServices
+from services.MealPlanServices import MealPlanServices
 from datetime import datetime 
 from extensions import db
 from models.Subscription import Subscription

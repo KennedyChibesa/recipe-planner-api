@@ -3,6 +3,9 @@ from extensions import db
 from routes.mealRoutes import meals_bp
 from routes.SubcriptionRoute import subscription_bp
 from routes.IngredientesRoutes import ingredients_bp
+from routes.PlanMealRoutes import plan_meal_bp
+from routes.RecipeRoutes import recipe_bp
+from routes.MealPlanRoute import meal_plan_bp
 
 # Register models for SQLAlchemy
 from models.Ingredient import Ingredient
@@ -17,7 +20,9 @@ app = Flask(__name__)
 app.register_blueprint(meals_bp, url_prefix="/meals")
 app.register_blueprint(subscription_bp, url_prefix="/subscription")
 app.register_blueprint(ingredients_bp , url_prefix="/ingrediates" )
-
+app.register_blueprint(plan_meal_bp, url_prefix = "/plan_meal")
+app.register_blueprint(recipe_bp, url_prefix="/recipe")
+app.register_blueprint(meal_plan_bp , url_prefix = "/mealplan")
 # 1. configure database
 app.config["SQLALCHEMY_DATABASE_URI"] = "postgresql://postgres:<password>@localhost/Recipe-Planner"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -134,22 +139,22 @@ db.init_app(app)
 #         }
 #         for m in meals
 #     ]
-@app.route("/debug/planmeals")
-def test_planmeals():
-    plan_meals = PlanMeal.query.all()
+# @app.route("/debug/planmeals")
+# def test_planmeals():
+#     plan_meals = PlanMeal.query.all()
 
-    return [
-        {
-            "planMealId": pm.PlanMealId,
-            "mealPlanId": pm.MealPlanId,
-            "dayOfWeek": pm.DayOfWeek,
-            "mealId": pm.MealId,
+#     return [
+#         {
+#             "planMealId": pm.PlanMealId,
+#             "mealPlanId": pm.MealPlanId,
+#             "dayOfWeek": pm.DayOfWeek,
+#             "mealId": pm.MealId,
 
-            # 🔥 critical relationship test
-            "mealName": pm.meal.Name if pm.meal else None
-        }
-        for pm in plan_meals
-    ]
+#             # 🔥 critical relationship test
+#             "mealName": pm.meal.Name if pm.meal else None
+#         }
+#         for pm in plan_meals
+#     ]
 
 if __name__ == "__main__":
     app.run(debug=True)

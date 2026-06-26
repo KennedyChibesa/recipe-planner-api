@@ -14,6 +14,13 @@ class IngredientServices:
 
     @staticmethod
     def get_meal_ingredients(mealid):
+        from services.MealSerivices import MealServices
+
+        meal = MealServices.get_meal_by_id(mealid)
+
+        if meal is None:
+            return None
+
         ingrediates = Ingredient.query.filter_by(MealId=mealid).all()
 
         if ingrediates is None:

@@ -1,7 +1,7 @@
 from models.PlanMeal import PlanMeal 
 from extensions import db 
-from MealSerivices import MealServices
-from MealPlanServices import MealPlanServices
+from services.MealPlanServices import MealPlanServices
+from services.MealSerivices import MealServices
 
 
 class PlanMealServices:
