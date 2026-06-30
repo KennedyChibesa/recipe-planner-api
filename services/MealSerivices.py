@@ -48,15 +48,18 @@ class MealServices:
         meal = MealServices.get_meal_by_id(meal_id)
 
         if meal is None:
-            return None
+            return {"status": "NOT_FOUND"}
         
         meal_plans = PlanMealServices.get_meal_plans_using_meal(meal_id)
 
         if meal_plans:
-            return meal_plans
+            return {
+                        "status": "IN_USE",
+                        "meal_plans": meal_plans
+                    }
         
         db.session.delete(meal)
         db.session.commit()
 
-        return True
+        return{ "status": "DELETED"}
 

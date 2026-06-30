@@ -5,18 +5,9 @@ from services.MealSerivices import MealServices
 
 
 class PlanMealServices:
-
+  
     @staticmethod
-    def get_all_plan_meal():
-        return PlanMeal.query.all()
-
-    @staticmethod
-    def get_plan_meal_by_id(id):
-        return PlanMeal.query.get(id)
-
-    
-    @staticmethod
-    def add_full_week(meal_plan_id, weekly_schedule):
+    def save_full_week(meal_plan_id, weekly_schedule):
 
         plan = MealPlanServices.get_meal_plan_by_id(meal_plan_id)
 
@@ -42,33 +33,6 @@ class PlanMealServices:
         db.session.commit()
         return True
 
-    
-    @staticmethod
-    def replace_full_week(meal_plan_id, weekly_schedule):
-
-        plan = MealPlanServices.get_meal_plan_by_id(meal_plan_id)
-
-        if not plan:
-            return False
-
-        PlanMeal.query.filter_by(MealPlanId=meal_plan_id).delete()
-
-        for day, meal_id in weekly_schedule.items():
-
-            meal = MealServices.get_meal_by_id(meal_id)
-            if meal is None:
-                return False
-
-            plan_meal = PlanMeal(
-                MealId=meal_id,
-                MealPlanId=meal_plan_id,
-                DayOfWeek=day
-            )
-
-            db.session.add(plan_meal)
-
-        db.session.commit()
-        return True
     
     @staticmethod
     def get_meal_plans_using_meal(meal_id):
@@ -84,3 +48,10 @@ class PlanMealServices:
             }
 
         return list(plans.values())
+    
+
+    @staticmethod
+    def get_schedule(meal_plan_id):
+        return PlanMeal.query.filter_by(
+            MealPlanId=meal_plan_id
+        ).all()

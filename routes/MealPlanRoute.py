@@ -1,4 +1,5 @@
 from services.MealPlanServices import MealPlanServices
+from services.PlanMealServices import PlanMealServices
 from flask import render_template,redirect, Blueprint,request
 
 meal_plan_bp = Blueprint("mealPlan" , __name__)
@@ -6,14 +7,17 @@ meal_plan_bp = Blueprint("mealPlan" , __name__)
 @meal_plan_bp.route("/getallmealplan" , methods=["GET"])
 def get_all_meal_plan():
     meal_plans = MealPlanServices.get_all_meal_plans()
+    plan_meal = PlanMealServices.get_all_plan_meal()
 
-    return render_template("",meal_plans=meal_plans)
+    return render_template("",meal_plans=meal_plans,plan_meal = plan_meal)
 
 @meal_plan_bp.route("/addmealplan", methods=["POST"])
 def add_meal_plan():
     name = request.form.get("Name")
     description = request.form.get("Description")
-    if name is None or description is None:
+
+    weekly_schedule = [request.form.get("Monday"),request.form.get("Tuesday"),request.form.get("Wednesday"),request.form.get("Thrusday"),request.form.get("Friday")]
+    if name is None or description is None :
         return redirect("")
     
     meal_plan = MealPlanServices.add_meal_plan(name,description)

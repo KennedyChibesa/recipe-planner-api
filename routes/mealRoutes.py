@@ -19,10 +19,15 @@ def get_all():
 def delete_meal(id):
     deleted = MealServices.delete_meal(id)
 
-    if deleted is None:
-        return jsonify([{"message" : "meal not found"}])
+    if deleted["status"] == "NOT_FOUND":
+        return jsonify({"message" : "meal not found"})
     
-    return jsonify([{"message" : "meal deleted successfully"}])
+    if deleted["status"] == "IN_USE":
+        return jsonify({"message": "meal in use ",
+                         "meal_plans " : deleted["meal_plans"]})
+    
+    if deleted["status"] == "DELETED":
+        return jsonify({"message" : "meal deleted successfully"})
 
 
 @meals_bp.route("/<int:id>/editmeal" , methods=['GET','POST'])
