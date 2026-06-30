@@ -1,60 +1,133 @@
 from services.MealPlanServices import MealPlanServices
 from services.PlanMealServices import PlanMealServices
-from flask import render_template,redirect, Blueprint,request
+from flask import render_template,redirect, Blueprint,request,jsonify
 
 meal_plan_bp = Blueprint("mealPlan" , __name__)
 
 @meal_plan_bp.route("/getallmealplan" , methods=["GET"])
 def get_all_meal_plan():
-    meal_plans = MealPlanServices.get_all_meal_plans()
-    plan_meal = PlanMealServices.get_all_plan_meal()
-
-    return render_template("",meal_plans=meal_plans,plan_meal = plan_meal)
+    plan = MealPlanServices.get_all_meal_plans_with_schedule()
+    return render_template("", plan = plan)
 
 @meal_plan_bp.route("/addmealplan", methods=["POST"])
 def add_meal_plan():
+
     name = request.form.get("Name")
     description = request.form.get("Description")
 
-    weekly_schedule = [request.form.get("Monday"),request.form.get("Tuesday"),request.form.get("Wednesday"),request.form.get("Thrusday"),request.form.get("Friday")]
     if name is None or description is None :
         return redirect("")
     
-    meal_plan = MealPlanServices.add_meal_plan(name,description)
+    meal_plan_created = MealPlanServices.add_meal_plan(name,description)
 
-    if meal_plan :
-        return render_template("")
+    if not meal_plan_created:
+        return jsonify({"message": "Failed to create meal plan"})
+    
+    weekly_schedule = {}
+
+    i = 0
+    while True:
+       day = request.form.get(f"day[{i}]")
+       meal_id = request.form.get(f"meal_id[{i}]")
+
+       if not day or not meal_id:
+          break
+
+       weekly_schedule[day] = int(meal_id)
+       i+= 1
+
+    saving_schedule = PlanMealServices.save_full_week(meal_plan_created.Id,weekly_schedule)
+
+    if saving_schedule["status"] == "MEAL_PLAN_NOT_FOUND":
+            return jsonify ({"message" : "MEAL_PLAN_NOT_FOUND"})
+            
+    if saving_schedule["status"] == "MISSING_FIELD_OR_MEAL_FOUND":
+            return jsonify({"message" : "MISSING_FIELD_OR_MEAL_FOUND"})
+            
+    if saving_schedule["status"] == "SCHEDULE_SAVED":        
+       meal_plan = MealPlanServices.get_meal_plan_with_schedule(meal_plan_created.Id)
+
+       return jsonify({
+                        "meal_plan": {
+                            "id": meal_plan.Id,
+                            "name": meal_plan.Name,
+                            "description": meal_plan.Description,
+                            "created_at": meal_plan.CreatedAt
+                        },
+                        "schedule": [
+                            {
+                                "day": item.DayOfWeek,
+                                "meal_id": item.MealId
+                            }
+                            for item in meal_plan.schedule
+                        ]
+                    })
+    
+
+
+   
     
 @meal_plan_bp.route("/<int:meal_plan_id>/deletemealplan", methods = ["POST"])
 def delete_meal_plan(meal_plan_id):
     result = MealPlanServices.delete_meal_plan(meal_plan_id)
 
     if result == "NOT_FOUND":
-     return render_template("",
-        message="Meal plan not found."
-    )
+     return jsonify({"message" :"Meal plan not found."})
 
     if result == "HAS_SUBSCRIBERS":
-        return render_template("", message="Cannot delete meal plan because it has subscribers."
-        )
+        return jsonify ({"message":"Cannot delete meal plan because it has subscribers."})
         
     
-    return render_template()
+    return jsonify({"message" :"Meal plan DELETED."})
 
 
 @meal_plan_bp.route("<int:meal_plan_id>/editmealplan" , methods = ["POST","GET"])
 def edit_meal_plan(meal_plan_id):
-    meal_plan = MealPlanServices.get_meal_plan_by_id(meal_plan_id)
-    if request.method == "Post":
+    plan = MealPlanServices.get_meal_plan_with_schedule(meal_plan_id)
+
+    if request.method == "POST":
         name = request.form.get("Name")
         description = request.form.get("Descrition")
 
-        result = MealPlanServices.edit_meal_plan(meal_plan,name , description)
+    
+        weekly_schedule = {}
 
-        if result is False:
-            return redirect("")
+        i = 0
+        while True:
+            day = request.form.get(f"day[{i}]")
+            meal_id = request.form.get(f"meal_id[{i}]")
+
+            if not day or not meal_id:
+                break
+
+            weekly_schedule[day] = int(meal_id)
+            i += 1
+
+        result = MealPlanServices.edit_meal_plan(meal_plan_id,name , description, weekly_schedule)
+
+        if result["status"] == "MEAL_PLAN_NOT_FOUND":
+            return jsonify ({"message" : "MEAL_PLAN_NOT_FOUND"})
         
-        return render_template("")
+        if result["status"] == "MISSING_FIELD_OR_MEAL_FOUND":
+            return jsonify({"message" : "MISSING_FIELD_OR_MEAL_FOUND"})
+        
+        if result["status"] == "SCHEDULE_SAVED":
+            return jsonify({"message" : "SCHEDULE_SAVED"})
+            
     
 
-    return render_template("",meal_plan = meal_plan)
+    return jsonify({
+            "meal_plan": {
+                "id": plan.Id,
+                "name": plan.Name,
+                "description": plan.Description,
+                "created_at": plan.CreatedAt
+            },
+            "schedule": [
+                {
+                    "day": item.DayOfWeek,
+                    "meal_id": item.MealId
+                }
+                for item in plan.schedule
+            ]
+        })

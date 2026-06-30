@@ -12,7 +12,7 @@ class PlanMealServices:
         plan = MealPlanServices.get_meal_plan_by_id(meal_plan_id)
 
         if not plan:
-            return False
+           return {"status" : "MEAL_PLAN_NOT_FOUND"}
 
         PlanMeal.query.filter_by(MealPlanId=meal_plan_id).delete()
 
@@ -20,7 +20,7 @@ class PlanMealServices:
 
             meal = MealServices.get_meal_by_id(meal_id)
             if meal is None:
-                return False
+                return  {"status" : "MISSING_FIELD_OR_MEAL_FOUND"}
 
             plan_meal = PlanMeal(
                 MealId=meal_id,
@@ -31,7 +31,7 @@ class PlanMealServices:
             db.session.add(plan_meal)
 
         db.session.commit()
-        return True
+        return  {"status" : "SCHEDULE_SAVED"}
 
     
     @staticmethod

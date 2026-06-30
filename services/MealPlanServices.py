@@ -4,17 +4,60 @@ from datetime import datetime
 
 class MealPlanServices:
     @staticmethod
-    def get_meal_plan_by_id(meal_plan_id):
-        meal_plan = Mealplan.query.get(meal_plan_id)
-        
-        return meal_plan
+    def get_all_meal_plans_with_schedule():
+        from services.PlanMealServices import PlanMealServices
+
+        meal_plans = Mealplan.query.all()
+
+        result = []
+
+        for plan in meal_plans:
+            schedule = PlanMealServices.get_schedule(plan.id)
+
+            result.append({
+                "meal_plan": {
+                    "id": plan.Id,
+                    "name": plan.Name,
+                    "description": plan.Description,
+                    "created_at": plan.CreatedAt
+                },
+                "schedule": [
+                    {
+                        "day": item.DayOfWeek,
+                        "meal_id": item.MealId
+                    }
+                    for item in schedule
+                ]
+            })
+
+        return result
     
     @staticmethod
-    def get_all_meal_plans():
-        mealplans = Mealplan.query.all()
+    def get_meal_plan_with_schedule(meal_plan_id):
+        from services.PlanMealServices import PlanMealServices
 
-        return mealplans
-    
+        meal_plan = Mealplan.query.get(meal_plan_id)
+
+        if not meal_plan:
+            return None
+
+        schedule = PlanMealServices.get_schedule(meal_plan_id)
+
+        return {
+            "meal_plan": {
+                "id": meal_plan.Id,
+                "name": meal_plan.Name,
+                "description": meal_plan.Description,
+                "created_at": meal_plan.CreatedAt
+            },
+            "schedule": [
+                {
+                    "day": item.DayOfWeek,
+                    "meal_id": item.MealId
+                }
+                for item in schedule
+            ]
+        } 
     @staticmethod
     def add_meal_plan(name , description):
         mealplan = Mealplan(
@@ -28,14 +71,28 @@ class MealPlanServices:
     
 
     @staticmethod
-    def edit_meal_plan(meal_id,name , description ):
-        meal_plan = MealPlanServices.get_meal_plan_by_id(meal_id)
+    def edit_meal_plan(meal_plan_id,name , description, weekly_schedule ):
+        from services.PlanMealServices import PlanMealServices
+
+        meal_plan = MealPlanServices.get_meal_plan_by_id(meal_plan_id)
 
         if meal_plan is None:
-            return False
+            return {"status" : "MEAL_NOT_FOUND"}
         
         meal_plan.Name = name 
         meal_plan.Description = description
+
+        schedule_saved = PlanMealServices.save_full_week(meal_plan.Id,weekly_schedule)
+
+        if schedule_saved["status"] == "MEAL_PLAN_NOT_FOUND":
+            return {"status" : "MEAL_PLAN_NOT_FOUND"}
+        
+        if schedule_saved["status"] == "MISSING_FIELD_OR_MEAL_FOUND":
+            return {"status" : "MISSING_FIELD_OR_MEAL_FOUND"}
+        
+        if schedule_saved["status"] == "SCHEDULE_SAVED":
+            return {"status" : "SCHEDULE_SAVED"}
+
 
         db.session.commit()
         return True
