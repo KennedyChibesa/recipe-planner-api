@@ -4,10 +4,36 @@ from flask import render_template,redirect, Blueprint,request,jsonify
 
 meal_plan_bp = Blueprint("mealPlan" , __name__)
 
-@meal_plan_bp.route("/getallmealplan" , methods=["GET"])
+@meal_plan_bp.route("/getallmealplanwithschedules" , methods=["GET"])
+def get_all_meal_plan_with_schedule():
+    plans = MealPlanServices.get_all_meal_plans_with_schedule()
+    return jsonify([
+        {
+            "meal_plan": {
+                "id": plan["meal_plan"]["id"],
+                "name": plan["meal_plan"]["name"],
+                "description": plan["meal_plan"]["description"],
+                "created_at": plan["meal_plan"]["created_at"]
+            },
+            "schedule": [
+                {
+                    "day": item["day"],
+                    "meal_id": item["meal_id"]
+                }
+                for item in plan["schedule"]
+            ]
+        }
+        for plan in plans
+    ])
+
+@meal_plan_bp.route("/getallmealplan",methods =["Get"])
 def get_all_meal_plan():
-    plan = MealPlanServices.get_all_meal_plans_with_schedule()
-    return render_template("", plan = plan)
+    meal_plan = MealPlanServices.get_meal_plan()
+    if not meal_plan:
+        return jsonify({"message" : "list empty"})
+
+    return  
+
 
 @meal_plan_bp.route("/addmealplan", methods=["POST"])
 def add_meal_plan():
@@ -45,29 +71,31 @@ def add_meal_plan():
             return jsonify({"message" : "MISSING_FIELD_OR_MEAL_FOUND"})
             
     if saving_schedule["status"] == "SCHEDULE_SAVED":        
-       meal_plan = MealPlanServices.get_meal_plan_with_schedule(meal_plan_created.Id)
+       plan = MealPlanServices.get_meal_plan_with_schedule(meal_plan_created.Id)
 
-       return jsonify({
-                        "meal_plan": {
-                            "id": meal_plan.Id,
-                            "name": meal_plan.Name,
-                            "description": meal_plan.Description,
-                            "created_at": meal_plan.CreatedAt
-                        },
-                        "schedule": [
-                            {
-                                "day": item.DayOfWeek,
-                                "meal_id": item.MealId
-                            }
-                            for item in meal_plan.schedule
-                        ]
-                    })
+       return jsonify([
+        {
+            "meal_plan": {
+                "id": plan["meal_plan"]["id"],
+                "name": plan["meal_plan"]["name"],
+                "description": plan["meal_plan"]["description"],
+                "created_at": plan["meal_plan"]["created_at"]
+            },
+            "schedule": [
+                {
+                    "day": item["day"],
+                    "meal_id": item["meal_id"]
+                }
+                for item in plan["schedule"]
+            ]
+        }
+         ])
     
 
 
    
     
-@meal_plan_bp.route("/<int:meal_plan_id>/deletemealplan", methods = ["POST"])
+@meal_plan_bp.route("/<int:meal_plan_id>/deletemealplan", methods = ["DELETE"])
 def delete_meal_plan(meal_plan_id):
     result = MealPlanServices.delete_meal_plan(meal_plan_id)
 
@@ -87,7 +115,7 @@ def edit_meal_plan(meal_plan_id):
 
     if request.method == "POST":
         name = request.form.get("Name")
-        description = request.form.get("Descrition")
+        description = request.form.get("Description")
 
     
         weekly_schedule = {}
@@ -105,6 +133,9 @@ def edit_meal_plan(meal_plan_id):
 
         result = MealPlanServices.edit_meal_plan(meal_plan_id,name , description, weekly_schedule)
 
+        if result["status"] == "MEAL_NOT_FOUND":
+            return jsonify({"message" : "MEAL_PLAN_NOT_FOUND"})
+        
         if result["status"] == "MEAL_PLAN_NOT_FOUND":
             return jsonify ({"message" : "MEAL_PLAN_NOT_FOUND"})
         
@@ -116,18 +147,20 @@ def edit_meal_plan(meal_plan_id):
             
     
 
-    return jsonify({
+    return jsonify([
+        {
             "meal_plan": {
-                "id": plan.Id,
-                "name": plan.Name,
-                "description": plan.Description,
-                "created_at": plan.CreatedAt
+                "id": plan["meal_plan"]["id"],
+                "name": plan["meal_plan"]["name"],
+                "description": plan["meal_plan"]["description"],
+                "created_at": plan["meal_plan"]["created_at"]
             },
             "schedule": [
                 {
-                    "day": item.DayOfWeek,
-                    "meal_id": item.MealId
+                    "day": item["day"],
+                    "meal_id": item["meal_id"]
                 }
-                for item in plan.schedule
+                for item in plan["schedule"]
             ]
-        })
+        }
+         ])

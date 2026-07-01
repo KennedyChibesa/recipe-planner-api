@@ -3,6 +3,16 @@ from extensions import db
 from datetime import datetime
 
 class MealPlanServices:
+
+    @staticmethod
+    def get_meal_plan_by_id(meal_plan_id):
+        return Mealplan.query.get(meal_plan_id)
+    
+    @staticmethod
+    def get_meal_plan():
+        meal_plan = Mealplan.query.all()
+        return meal_plan
+    
     @staticmethod
     def get_all_meal_plans_with_schedule():
         from services.PlanMealServices import PlanMealServices
@@ -12,7 +22,7 @@ class MealPlanServices:
         result = []
 
         for plan in meal_plans:
-            schedule = PlanMealServices.get_schedule(plan.id)
+            schedule = PlanMealServices.get_schedule(plan.Id)
 
             result.append({
                 "meal_plan": {
@@ -63,6 +73,7 @@ class MealPlanServices:
         mealplan = Mealplan(
             Name = name,
             Description = description,
+            PlanType= "Weekly",
             CreatedAt = datetime.utcnow()
         )
         db.session.add(mealplan)
