@@ -1,0 +1,146 @@
+/* ============================================================
+   meal-plans.css  –  Meal Plans listing page (public side)
+   Uses the same colors/fonts as style.css. Header, navbar
+   and footer styles already come from style.css — this file
+   only covers what's new on this page.
+   ============================================================ */
+
+/* ── Page header ── */
+.mp-page-header {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 24px 0 24px;
+}
+
+.mp-page-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 12px 0;
+    text-align: left;
+}
+
+.mp-page-header p {
+    font-size: 1.05rem;
+    color: rgba(26, 26, 26, 0.6);
+    text-align: left;
+    margin: 0;
+}
+
+/* ── Grid of plan cards ── */
+.mp-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+/* ── Plan card ── */
+.mp-card {
+    background: white;
+    border: 1px solid #f1f1f1;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+.mp-card:hover {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.mp-card-body {
+    padding: 22px;
+}
+
+.mp-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.mp-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: rgba(9, 239, 162, 0.172);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mp-icon-wrap i {
+    color: rgb(16, 185, 129);
+    font-size: 1.2rem;
+}
+
+.mp-duration {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+    color: rgba(26, 26, 26, 0.55);
+}
+
+.mp-duration i {
+    font-size: 0.85rem;
+}
+
+.mp-card h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 8px 0;
+    text-align: left;
+}
+
+.mp-card-body p {
+    font-size: 0.9rem;
+    color: rgba(26, 26, 26, 0.65);
+    text-align: left;
+    margin: 0 0 24px 0;
+}
+
+.mp-view-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: rgb(16, 185, 129);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.mp-view-btn:hover {
+    background-color: rgb(14, 159, 110);
+}
+
+/* ── Responsive ── */
+@media screen and (max-width: 1024px) {
+    .mp-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .mp-page-header {
+        padding: 40px 16px 0 16px;
+    }
+    .mp-page-header h1 {
+        font-size: 1.6rem;
+    }
+    .mp-grid {
+        grid-template-columns: 1fr;
+        padding: 28px 16px 60px 16px;
+        gap: 20px;
+    }
+}

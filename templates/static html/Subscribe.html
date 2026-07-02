@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Meal Planner & Recipe Book</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <script src="https://kit.fontawesome.com/17207e0935.js" crossorigin="anonymous"></script>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=local_dining" />
+    </head>
+    <body>
+
+        <header>
+            <div class="header">
+                <div class="logo">
+                    <span class="material-symbols-outlined">local_dining</span>
+                    <h2>Meal Planner</h2>
+                </div>
+                <div class="navigation">
+                    <nav class="navbar">
+                        <ul>
+                            <li><a href="Index.html">Home</a></li>
+                            <li><a href="Meal Plans.html">Meal Plans</a></li>
+                            <li><a href="#">Recipes</a></li>
+                            <li><a href="Subscribe.html">Subscribe</a></li>
+                            <li><a href="Admin Login.html"><img src="images/admin pic.jpeg"></a> </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============================================ -->
+        <!-- FORM VIEW - shown first, hidden after submit -->
+        <!-- ============================================ -->
+        <div id="sub-form-section">
+
+            <div class="sub-box" id="sub-box1">
+                <div class="subscription-icon"><i class="fa-regular fa-credit-card fa-lg"></i></div>
+            </div>
+
+            <h2 id="sub-h2">Subscribe Now</h2>
+            <p id="sub-p">Start your journey to healthier eating today</p>
+
+            <div class="sub-container">
+                <div class="subscribe-container">
+
+                    <form class="subscription" method="POST" action="#">
+
+                        <div class="form-group">
+                        <label for="fullName">Full Name *</label> <br>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required> <br>
+                        </div>
+
+                        <div class="form-group">
+                        <label for="phone">Phone Number *</label> <br>
+                        <input type="tel" id="phone" placeholder="Enter your phone number" maxlength="10" required> <br>
+                        </div>
+
+                        <div class="form-group">
+                        <label for="plan">Selected Plan *</label> <br>
+                        <select id="plan">
+                            <option value="" disabled selected>Choose a meal plan</option>
+                            <option value="balanced">Balanced Wellness Plan</option>
+                            <option value="vegeterian">Vegeterian Delight</option>
+                            <option value="protein">High-Protein Power</option>
+                            <option value="quick">Quick & Easy</option>
+                        </select> <br>
+                        <p>Choose the meal plan that fits your lifestyle</p>
+                        </div>
+
+                        <div class="submit-button">
+                        <button id="submit" type="submit">Subscribe Now</button> <br>
+                        </div>
+                    </form>
+
+                    <hr>
+
+                    <h4>Subscription Benefits:</h4>
+                    <ul class="benefits">
+                        <li><i class="fa-regular fa-circle-check fa-lg"></i> Access to all weekly meal plans</li>
+                        <li><i class="fa-regular fa-circle-check fa-lg"></i> Automatic shopping list generation</li>
+                        <li><i class="fa-regular fa-circle-check fa-lg"></i> Unlimited recipe access</li>
+                        <li><i class="fa-regular fa-circle-check fa-lg"></i> Cancel or change your plan anytime</li>
+                    </ul>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SUCCESS VIEW - hidden until form is submitted -->
+        <div id="sub-success-section">
+
+            <div class="sub-box" id="sub-box2">
+                <div class="success-icon"><i class="fa-regular fa-circle-check fa-lg"></i></div>
+            </div>
+
+            <h2 id="sub-h2">Subscription Successful!</h2>
+            <p id="sub-p">
+                Thank you, <span id="sub-success-name"></span>! Your subscription to
+                <strong id="sub-success-plan"></strong> has been confirmed.
+            </p>
+
+            <div class="sub-container">
+                <div class="subscribe-container">
+
+                    <h4>What's Next?</h4>
+                    <ul class="benefits">
+                        <li><i class="fa-regular fa-circle-check fa-lg"></i> You'll receive a confirmation email at your registered address</li>
+                        <li><i class="fa-regular fa-circle-check fa-lg"></i> Your meal plan will be activated starting next Monday</li>
+                        <li><i class="fa-regular fa-circle-check fa-lg"></i> We'll send weekly shopping lists to your phone: <span id="sub-success-phone"></span></li>
+                    </ul>
+
+                    <hr>
+
+                    <div class="submit-button">
+                        <button id="sub-another-btn" type="button">Subscribe Another Plan</button> <br>
+                        <button id="sub-home-btn" type="button">Back to Home</button> <br>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            <div class="footer"> 
+                <div class="logo-text">
+                    <div class="logo2">
+                        <span class="material-symbols-outlined">local_dining</span>
+                        <h4>Meal Planner</h4>
+                    </div>
+                    <p>Plan your meals smarter with our weekly meal plans and easy recipes.</p>
+                </div>
+
+                <div class="footer-navigation" id="navigation1">
+                    <nav class="navbar1">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="Index.html">Home</a></li>
+                            <li><a href="Meal Plans.html">Meal Plans</a></li>
+                            <li><a href="#">Recipes</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="footer-navigation" id="navigation2">
+                    <nav class="navbar1">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="">Help Center</a></li>
+                            <li><a href="">Contact Us</a></li>
+                            <li><a href="">FAQ</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="footer-navigation" id="navigation3">
+                    <nav class="navbar1">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="">Privacy Policy</a></li>
+                            <li><a href="">Terms of Service</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>  
+            <div class="copyright">
+                    <hr>
+                    &copy;2026 Meal Planner. All rights reserved. 
+            </div>     
+        </footer>
+
+        <script src="subscribe.js"></script>
+
+    </body>
+</html>

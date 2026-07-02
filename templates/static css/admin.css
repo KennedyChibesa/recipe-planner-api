@@ -1,0 +1,104 @@
+body{
+    font-family: 'Inter', sans-serif;
+}
+body .material-symbols-outlined {
+    color: white;
+    margin-top: 50px;
+    background-color:  rgb(16, 185, 129);
+    border-radius: 8px;
+    font-size: 45px;
+    
+    font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+}
+.admin-container{
+    display: flex;
+    justify-content: center;
+    background: white;
+}
+.adm-container{
+    border: 1px solid rgb(229, 231, 235);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    padding: 20px;
+    margin-top: 25px;
+    box-sizing:border-box;
+    border-radius: 10px;
+    width: 400px;
+    height: 300px;
+}
+.admin-box{
+    display: flex;
+    justify-content: center;
+}
+#ad-h2{
+    font-size: 25px;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+#ad-p{
+    color: rgba(26, 26, 26, 0.708);
+    margin-top: 5px;
+    text-align: center;
+    font-size: 13px;
+}
+.form-group{
+    margin-bottom: 25px;
+    font-size: 14px;
+    font-weight: bold;
+}
+#email{
+    background-color: rgba(131, 138, 142, 0.085);
+    margin-top: 8px;
+    border-radius: 4px;
+    border: 0px grey;
+    width: 100%;
+    height: 28px;
+    text-indent: 10px;
+}
+#password{
+    background-color: rgba(131, 138, 142, 0.085);
+    margin-top: 8px;
+    border-radius: 4px;
+    padding-bottom: 0;
+    border: 0px grey;
+    width: 100%;
+    height: 28px;
+    text-indent: 10px;
+}
+#submit{
+    background-color: rgba(16, 185, 129, 0.816);
+    color: white;
+    width: 100%;
+    height: 35px;
+    margin-bottom: 0;
+    margin-top: 5px;
+    border: 0px solid;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#submit a{
+    color: white;
+}
+#form-p{
+    margin-top: 20px;
+    font-size: 12px;
+}
+.adm-container a{
+    text-decoration: none;
+    color: rgba(0, 0, 0, 0.656);
+}
+.adm-container a:hover{
+    color: rgba(16, 185, 129, 0.809);
+}
+.adm-container a::after{
+    color: rgba(165, 42, 75, 0.826);
+}
+
+@media screen and (max-width:700px){
+    .admin-container{
+        width: 100%;
+    }
+}
