@@ -5,6 +5,12 @@ from datetime import datetime
 
 class MealServices:
     @staticmethod
+    def total_meals ():
+        meals = MealServices.get_all_meals()
+        
+        return len(meals) 
+    
+    @staticmethod
     def get_meal_by_id(id):
         return Meal.query.get(id)
     

@@ -8,12 +8,12 @@ from datetime import datetime
 # MEAL
 # =========================
 class Meal(db.Model):
-    __tablename__ = "Meals"
+    __tablename__ = "Meal"
 
     MealId = db.Column(db.Integer, primary_key=True)
     Name = db.Column(db.String, nullable=False)
     DietaryType = db.Column(db.Integer , nullable=True)
-    Description = db.Column(db.String) # remove from db
+    ImageURL = db.Column(db.String) # remove from db
     CreatedAt = db.Column(db.DateTime, default=datetime.utcnow)
 
     # Relationships

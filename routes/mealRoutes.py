@@ -1,9 +1,17 @@
 from flask import Blueprint, jsonify,render_template,request,redirect
 from services.MealSerivices import MealServices
+from routes.AuthRoute import login_required
 
 meals_bp = Blueprint("meals", __name__)
 
 #tested
+
+@meals_bp.route("/gettotalmeals")
+@login_required
+def get_total_meals():
+    total_meals = MealServices.total_meals()
+    return jsonify({"total":total_meals})
+
 @meals_bp.route("/getallmeals", methods=["GET"])
 def get_all():
     meals= MealServices.get_all_meals()
@@ -16,6 +24,7 @@ def get_all():
         for m in meals
     ])
 @meals_bp.route("/<int:id>/deletemeal", methods=["DELETE"])
+@login_required
 def delete_meal(id):
     deleted = MealServices.delete_meal(id)
 
@@ -31,6 +40,7 @@ def delete_meal(id):
 
 
 @meals_bp.route("/<int:id>/editmeal" , methods=['GET','POST'])
+@login_required
 def edit_meal (id):
     meal = MealServices.get_meal_by_id(id)
 
@@ -69,6 +79,7 @@ def edit_meal (id):
 
 
 @meals_bp.route("/createmeal", methods=['POST'])
+@login_required
 def create_meal():
     meal_details = request.form
     meal_name = meal_details.get("MealName")

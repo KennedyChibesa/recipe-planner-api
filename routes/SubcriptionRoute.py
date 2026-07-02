@@ -1,6 +1,7 @@
 from flask import Blueprint,jsonify,request,render_template,redirect
 from services.SubscriptionServices import SubscriptionServices
 from services.MealPlanServices import MealPlanServices
+from routes.AuthRoute import login_required
 
 subscription_bp = Blueprint("subscription",__name__)
 
@@ -25,17 +26,20 @@ def subscribe_to_plan(meal_plan_id):
         return redirect('/')
     
 @subscription_bp.route("/getallsubscribers", methods = ['GET'])
+@login_required
 def get_all_subscribers():
         subscribers = SubscriptionServices.view_all_subscribers()
         stats = SubscriptionServices.subscription_information()
         return render_template("", subscribers = subscribers,stats = stats )
 
 @subscription_bp.route("/<int:id>/getsubscriber",methods = ['POST'])
+@login_required
 def get_subsriber(id):
      subscriber = SubscriptionServices.get_subscriber_by_id(id)
      return render_template("", subscriber = subscriber)
 
 @subscription_bp.route("/<int:id>/deletesubscription",methods = ['POST'])
+@login_required
 def delete_subscription(id):
      deleted = SubscriptionServices.delete_subscription(id)
      return render_template("")

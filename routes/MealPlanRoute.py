@@ -1,6 +1,7 @@
 from services.MealPlanServices import MealPlanServices
 from services.PlanMealServices import PlanMealServices
 from flask import render_template,redirect, Blueprint,request,jsonify
+from routes.AuthRoute import login_required
 
 meal_plan_bp = Blueprint("mealPlan" , __name__)
 
@@ -36,6 +37,7 @@ def get_all_meal_plan():
 
 
 @meal_plan_bp.route("/addmealplan", methods=["POST"])
+@login_required
 def add_meal_plan():
 
     name = request.form.get("Name")
@@ -96,6 +98,7 @@ def add_meal_plan():
    
     
 @meal_plan_bp.route("/<int:meal_plan_id>/deletemealplan", methods = ["DELETE"])
+@login_required
 def delete_meal_plan(meal_plan_id):
     result = MealPlanServices.delete_meal_plan(meal_plan_id)
 

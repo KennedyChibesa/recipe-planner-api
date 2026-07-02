@@ -5,6 +5,7 @@ from routes.SubcriptionRoute import subscription_bp
 from routes.IngredientesRoutes import ingredients_bp
 from routes.RecipeRoutes import recipe_bp
 from routes.MealPlanRoute import meal_plan_bp
+from routes.AuthRoute import auth_bp
 
 # Register models for SQLAlchemy
 from models.Ingredient import Ingredient
@@ -13,7 +14,7 @@ from models.Mealplan import Mealplan
 from models.PlanMeal import PlanMeal
 from models.Recipe import Recipe
 from models.Subscription import Subscription
-
+import os
 app = Flask(__name__)
 
 app.register_blueprint(meals_bp, url_prefix="/meals")
@@ -21,6 +22,10 @@ app.register_blueprint(subscription_bp, url_prefix="/subscription")
 app.register_blueprint(ingredients_bp , url_prefix="/ingrediates" )
 app.register_blueprint(recipe_bp, url_prefix="/recipe")
 app.register_blueprint(meal_plan_bp , url_prefix = "/mealplan")
+app.register_blueprint(auth_bp , url_prefix="/auth")
+
+app.secret_key = os.urandom(24)
+
 # 1. configure database
 app.config["SQLALCHEMY_DATABASE_URI"] = "postgresql://postgres:<password>@localhost/Recipe-Planner"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
