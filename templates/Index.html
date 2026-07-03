@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}
+Meal Planner & Recipe Book
+{% endblock %}
+{% block extracss %} 
+<link rel="stylesheet"  href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<div class="container1">
+    <div class="text">
+        <div id="words">
+            <h1>Plan Your Meals Smarter</h1>
+            <p>Discover weekly meal plans tailored to your lifestyle. Get delicious recipes, 
+            smart shopping lists and enjoy stress-free meal preparation.</p>
+        </div>
+        <div class="buttons">
+            <a href="{{ url_for('meal_plan') }}" id="button1">
+                View Meal Plans
+            </a>
+            <button id="button2">
+                Browse Recipes
+            </button>
+        </div>
+    </div>
+    <div id="homeImg">
+        <!-- <img src="{{ url_for('static', filename='images/homepage pic.jpg') }}"> -->
+    </div>
+</div>
+    <h2>Everything You Need for Healthy Eating</h2>
+    <p>Simple tools to make meal planning effortless</p>
+
+    <div class="container2">
+        
+        <div class="box" id="box1">
+            <span class="icon-circle1"><i class="fa-regular fa-calendar fa-lg"></i></span>
+            <h4>Weekly Meal Plans</h4>
+            <p>Pre-planned menus for the entire week, tailored to your dietary preferences.</p>
+        </div>
+        <div class="box" id="box2">
+            <span class="icon-circle2"><i class="fa-solid fa-book-open fa-lg"></i></span>
+            <h4>Easy Recipes</h4>
+            <p>Step-by-step instructions with simple ingredients you can find anywhere.</p>
+        </div>
+        <div class="box" id="box3">
+            <span class="icon-circle3"><i class="fa-solid fa-cart-arrow-down fa-lg"></i></span>
+            <h4>Smart Shopping</h4>
+            <p>Automatically generated grocery lists from your meal plans, no duplicates!</p>
+        </div>
+        <div class="box" id="box4">
+             <span class="icon-circle4"><i class="fa-regular fa-credit-card fa-lg"></i></span>
+            <h4>Simple Subscription</h4>
+            <p>Flexible plans that fit your lifestyle. Cancel or change anytime</p>
+        </div>
+    </div>
+
+    <div class="container3">
+        <h2>Ready to Transform Your Meal Planning?</h2>
+        <p>Join thousands of happy customers eating healthier and saving time.</p>
+        <a href="{{ url_for('subscribe') }}"><button>Get Started Today</button></a>
+    </div>
+
+{% endblock %}

@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify,render_template
 from extensions import db 
 from routes.mealRoutes import meals_bp
 from routes.SubcriptionRoute import subscription_bp
@@ -28,6 +28,31 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "postgresql://postgres:<password>@localh
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
+
+
+@app.route("/")
+def index ():
+    return render_template("index.html")
+
+@app.route("/meal_plan")
+def meal_plan ():
+    return render_template("Meal Plans.html")
+
+@app.route("/meal_plan_details")
+def meal_plan_details ():
+    return render_template("Meal Plan Details.html")
+
+@app.route("/admin_login")
+def admin_login ():
+    return render_template("Admin Login.html")
+
+@app.route("/subscribe")
+def subscribe ():
+    return render_template("Subscribe.html")
+
+@app.route("/Dashboard")
+def dashboard ():
+    return render_template("Dashboard.html")
 
 # testing db connection to the meal tablecls
 # @app.route("/meals")

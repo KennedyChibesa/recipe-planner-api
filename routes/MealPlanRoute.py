@@ -9,6 +9,12 @@ def get_all_meal_plan():
 
     return render_template("",meal_plans=meal_plans)
 
+@meal_plan_bp.route("/<int:meal_plan_id>/getallmealplan" , methods=["GET"])
+def get_meal_plan_by_id(meal_plan_id):
+    meal_plans = MealPlanServices.get_all_meal_plans()
+
+    return render_template("",meal_plans=meal_plans)
+
 @meal_plan_bp.route("/addmealplan", methods=["POST"])
 def add_meal_plan():
     name = request.form.get("Name")

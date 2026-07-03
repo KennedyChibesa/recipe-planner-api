@@ -1,0 +1,49 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}
+Meal Plan Details | Meal Planner & Recipe Book
+{% endblock %}
+{% block extracss %} 
+<link rel="stylesheet" href="{{ url_for('static', filename='css/meal-plans.css') }}">
+{% endblock %}
+
+{% block body %}
+
+ <!-- Page Header -->
+        <div class="mp-page-header">
+            <h1>Meal Plans</h1>
+            <p>Choose from our curated weekly meal plans designed for every lifestyle</p>
+        </div>
+
+        <!-- Meal Plans Grid -->
+            <div class="mp-grid" id="mp-grid">
+                    {% for plan in meal_plans %}
+                    <div class="mp-card">
+
+                        <div class="mp-card-body">
+
+                            <div class="mp-card-top">
+                                <div class="mp-icon-wrap">
+                                    <i class="fa-regular fa-calendar"></i>
+                                </div>
+
+                                <div class="mp-duration">
+                                    <i class="fa-regular fa-clock"></i>
+                                    <span>{{ plan.duration }}</span>
+                                </div>
+                            </div>
+
+                            <h3>{{ plan.name }}</h3>
+
+                            <p>{{ plan.description }}</p>
+
+                            <a href="{{ url_for('meal_plan_details', id=plan.id) }}" class="mp-view-btn">View Plan</a>
+                        </div>
+                </div>
+                {% endfor %}
+            </div>
+
+
+{% endblock %}
