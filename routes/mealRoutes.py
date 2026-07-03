@@ -1,6 +1,10 @@
 from flask import Blueprint, jsonify,render_template,request,redirect
 from services.MealSerivices import MealServices
 from routes.AuthRoute import login_required
+from werkzeug.utils import secure_filename
+import os
+
+UPLOAD_FOLDER = "static/images/meals"
 
 meals_bp = Blueprint("meals", __name__)
 
@@ -81,20 +85,35 @@ def edit_meal (id):
 @meals_bp.route("/createmeal", methods=['POST'])
 @login_required
 def create_meal():
+
     meal_details = request.form
     meal_name = meal_details.get("MealName")
     dietary_type = meal_details.get("DietaryType")
+    file = request.files.get("image")
 
-    if not meal_name or not dietary_type :
-        return 
+    if not meal_name or not dietary_type or not file:
+        return jsonify({"message": "Missing required fields"})
+
+    image_url = None
+
+    if file and file.filename != "":
+        filename = secure_filename(file.filename)
+
+        path = os.path.join(UPLOAD_FOLDER, filename)
+        file.save(path)
+
+        image_url = "/" + path.replace("\\", "/") 
+
+    m = MealServices.add_meal(meal_name, dietary_type, image_url)
+
+    return jsonify({
+        "id": m.MealId,
+        "name": m.Name,
+        "dietaryType": m.DietaryType,
+        "imageURL": m.ImageURL
+    })
+
+
+
     
-    m = MealServices.add_meal(meal_name,dietary_type)
-
-    return jsonify([
-        {
-            "id": m.MealId,
-            "name": m.Name,
-            "dietaryType": m.DietaryType
-        }
-    ])
     

@@ -13,7 +13,7 @@ class Meal(db.Model):
     MealId = db.Column(db.Integer, primary_key=True)
     Name = db.Column(db.String, nullable=False)
     DietaryType = db.Column(db.Integer , nullable=True)
-    ImageURL = db.Column(db.String) # remove from db
+    ImageURL = db.Column(db.String)
     CreatedAt = db.Column(db.DateTime, default=datetime.utcnow)
 
     # Relationships

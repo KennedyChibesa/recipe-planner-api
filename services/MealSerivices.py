@@ -3,6 +3,7 @@ from extensions import db
 from datetime import datetime
 
 
+
 class MealServices:
     @staticmethod
     def total_meals ():
@@ -19,13 +20,12 @@ class MealServices:
         return Meal.query.all()
     
     @staticmethod
-    def add_meal(name , dietary_type):
+    def add_meal(name , dietary_type,image_url):
         meal = Meal(
             Name = name,
             DietaryType  = dietary_type,
-            Description = " ",
+            ImageURL = image_url,
             CreatedAt = datetime.utcnow(),
-
         )
 
         db.session.add(meal)
