@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{% block title %} {% endblock %} </title>
         {% block extracss %} {% endblock %}
+        <link rel="stylesheet"  href="{{ url_for('static', filename='css/style.css') }}">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,11 +22,11 @@
                 <div class="navigation">
                     <nav class="navbar">
                         <ul>
-                            <li><a href="{{ url_for('index') }}">Home</a></li>
-                            <li><a href="{{ url_for('meal_plan') }}">Meal Plans</a></li>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="{{ url_for('mealPlan.get_all_meal_plan') }}">Meal Plans</a></li>
                             <li><a href="">Recipes</a></li>
-                            <li><a href="{{ url_for('subscribe') }}">Subscribe</a></li>
-                            <!-- <li><a href="{{ url_for('admin_login') }}"><img src="{{ url_for('static', filename='images/admin pic.jpeg') }}"></a> </li> -->
+                            <li><a href="{{ url_for('subscription.subscribe_to_plan') }}">Subscribe</a></li>
+                           {# <!-- <li><a href="{{ url_for('admin_login') }}"><img src="{{ url_for('static', filename='images/admin pic.jpeg') }}"></a> </li> -->#}
                         </ul>
                     </nav>
                 </div>
@@ -51,8 +52,8 @@
                 <nav class="navbar1">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="{{ url_for('index') }}">Home</a></li>
-                        <li><a href="{{ url_for('meal_plan') }}">Meal Plans</a></li>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="{{ url_for('mealPlan.get_all_meal_plan') }}">Meal Plans</a></li>
                         <li><a href="">Recipes</a></li>
                     </ul>
                 </nav>

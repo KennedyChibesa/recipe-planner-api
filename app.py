@@ -3,9 +3,10 @@ from extensions import db
 from routes.mealRoutes import meals_bp
 from routes.SubcriptionRoute import subscription_bp
 from routes.IngredientesRoutes import ingredients_bp
-from routes.PlanMealRoutes import plan_meal_bp
 from routes.RecipeRoutes import recipe_bp
 from routes.MealPlanRoute import meal_plan_bp
+from routes.AuthRoute import auth_bp
+from UI_Routes.user_route.user import user_bp
 
 # Register models for SQLAlchemy
 from models.Ingredient import Ingredient
@@ -14,15 +15,19 @@ from models.Mealplan import Mealplan
 from models.PlanMeal import PlanMeal
 from models.Recipe import Recipe
 from models.Subscription import Subscription
-
+import os
 app = Flask(__name__)
 
 app.register_blueprint(meals_bp, url_prefix="/meals")
 app.register_blueprint(subscription_bp, url_prefix="/subscription")
 app.register_blueprint(ingredients_bp , url_prefix="/ingrediates" )
-app.register_blueprint(plan_meal_bp, url_prefix = "/plan_meal")
 app.register_blueprint(recipe_bp, url_prefix="/recipe")
 app.register_blueprint(meal_plan_bp , url_prefix = "/mealplan")
+app.register_blueprint(auth_bp , url_prefix="/auth")
+app.register_blueprint(user_bp,url_prefix="/user")
+
+app.secret_key = os.urandom(24)
+
 # 1. configure database
 app.config["SQLALCHEMY_DATABASE_URI"] = "postgresql://postgres:<password>@localhost/Recipe-Planner"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -30,29 +35,10 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 db.init_app(app)
 
 
+
 @app.route("/")
 def index ():
-    return render_template("index.html")
-
-@app.route("/meal_plan")
-def meal_plan ():
-    return render_template("Meal Plans.html")
-
-@app.route("/meal_plan_details")
-def meal_plan_details ():
-    return render_template("Meal Plan Details.html")
-
-@app.route("/admin_login")
-def admin_login ():
-    return render_template("Admin Login.html")
-
-@app.route("/subscribe")
-def subscribe ():
-    return render_template("Subscribe.html")
-
-@app.route("/Dashboard")
-def dashboard ():
-    return render_template("Dashboard.html")
+    return render_template("home.html")
 
 # testing db connection to the meal tablecls
 # @app.route("/meals")

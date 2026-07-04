@@ -17,7 +17,7 @@ Meal Planner & Recipe Book
             smart shopping lists and enjoy stress-free meal preparation.</p>
         </div>
         <div class="buttons">
-            <a href="{{ url_for('meal_plan') }}" id="button1">
+            <a href="{{ url_for('mealPlan.get_all_meal_plan') }}" id="button1">
                 View Meal Plans
             </a>
             <button id="button2">
@@ -59,7 +59,7 @@ Meal Planner & Recipe Book
     <div class="container3">
         <h2>Ready to Transform Your Meal Planning?</h2>
         <p>Join thousands of happy customers eating healthier and saving time.</p>
-        <a href="{{ url_for('subscribe') }}"><button>Get Started Today</button></a>
+        <a href="{{ url_for('subscription.subscribe_to_plan') }}"><button>Get Started Today</button></a>
     </div>
 
 {% endblock %}

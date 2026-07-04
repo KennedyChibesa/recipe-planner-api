@@ -12,7 +12,7 @@ Meal Plan Details | Meal Planner & Recipe Book
 
 <div class="mpd-wrapper">
 
-    <a href="{{ url_for('meal_plans') }}" class="mpd-back-link">
+    <a href="{{ url_for('mealPlan.get_all_meal_plan') }}" class="mpd-back-link">
         <i class="fa-solid fa-arrow-left"></i>
         Back to Meal Plans
     </a>
@@ -20,8 +20,8 @@ Meal Plan Details | Meal Planner & Recipe Book
     <!-- Plan header card -->
     <div class="mpd-plan-card">
 
-        <h1>{{ plan.name }}</h1>
-        <p>{{ plan.description }}</p>
+        <h1>{{ plan.meal_plan.name }}</h1>
+        <p>{{ plan.meal_plan.description }}</p>
 
         <div class="mpd-action-buttons">
             <button class="mpd-btn mpd-btn-emerald">
@@ -42,24 +42,34 @@ Meal Plan Details | Meal Planner & Recipe Book
 
     <div id="mpd-schedule-list">
 
-        {% for day, recipe in plan.meals.items() %}
-        <div class="mpd-day-card">
+    {% for p in plan.schedule %}
+    <div class="mpd-day-card">
 
-            <p class="mpd-day-label">{{ day }}</p>
+        <div>
+            <p class="mpd-day-label">{{ p.day }}</p>
 
-            <h3 class="mpd-recipe-name">{{ recipe.name }}</h3>
+            <h3 class="mpd-recipe-name">{{ p.meal_name }}</h3>
 
             <span class="mpd-dietary-badge">
-                {{ recipe.dietaryType }}
+                {{ p.meal_dietarytype }}
             </span>
-
-            <img src="{{ url_for('static', filename=recipe.image) }}"
-                 alt="{{ recipe.name }}">
-
         </div>
-        {% endfor %}
+
+        <div>
+            <img class="mpd-recipe-image"
+                src="{{ url_for('static', filename=p.image_url or 'images/default.png') }}"
+                alt="{{ p.meal_name }}">
+        </div>
+
+        <div>
+            <a href="{{ url_for('user.view_recipe', meal_id=p.meal_id) }}"
+               class="mpd-view-recipe-btn">
+                View Recipe
+            </a>
+        </div>
 
     </div>
+    {% endfor %}
 
 </div>
 

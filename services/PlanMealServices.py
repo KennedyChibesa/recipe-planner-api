@@ -5,23 +5,14 @@ from services.MealSerivices import MealServices
 
 
 class PlanMealServices:
-
+  
     @staticmethod
-    def get_all_plan_meal():
-        return PlanMeal.query.all()
-
-    @staticmethod
-    def get_plan_meal_by_id(id):
-        return PlanMeal.query.get(id)
-
-    
-    @staticmethod
-    def add_full_week(meal_plan_id, weekly_schedule):
+    def save_full_week(meal_plan_id, weekly_schedule):
 
         plan = MealPlanServices.get_meal_plan_by_id(meal_plan_id)
 
         if not plan:
-            return False
+           return {"status" : "MEAL_PLAN_NOT_FOUND"}
 
         PlanMeal.query.filter_by(MealPlanId=meal_plan_id).delete()
 
@@ -29,7 +20,7 @@ class PlanMealServices:
 
             meal = MealServices.get_meal_by_id(meal_id)
             if meal is None:
-                return False
+                return  {"status" : "MISSING_FIELD_OR_MEAL_FOUND"}
 
             plan_meal = PlanMeal(
                 MealId=meal_id,
@@ -40,35 +31,8 @@ class PlanMealServices:
             db.session.add(plan_meal)
 
         db.session.commit()
-        return True
+        return  {"status" : "SCHEDULE_SAVED"}
 
-    
-    @staticmethod
-    def replace_full_week(meal_plan_id, weekly_schedule):
-
-        plan = MealPlanServices.get_meal_plan_by_id(meal_plan_id)
-
-        if not plan:
-            return False
-
-        PlanMeal.query.filter_by(MealPlanId=meal_plan_id).delete()
-
-        for day, meal_id in weekly_schedule.items():
-
-            meal = MealServices.get_meal_by_id(meal_id)
-            if meal is None:
-                return False
-
-            plan_meal = PlanMeal(
-                MealId=meal_id,
-                MealPlanId=meal_plan_id,
-                DayOfWeek=day
-            )
-
-            db.session.add(plan_meal)
-
-        db.session.commit()
-        return True
     
     @staticmethod
     def get_meal_plans_using_meal(meal_id):
@@ -84,3 +48,27 @@ class PlanMealServices:
             }
 
         return list(plans.values())
+    
+
+    @staticmethod
+    def get_schedule(meal_plan_id):
+        from services.MealSerivices import MealServices
+
+        schedule_items = PlanMeal.query.filter_by(
+            MealPlanId=meal_plan_id
+        ).all()
+
+        result = []
+
+        for item in schedule_items:
+            meal = MealServices.get_meal_by_id(item.MealId)
+
+            result.append({
+                "day": item.DayOfWeek,
+                "meal_id": item.MealId,
+                "meal_name": meal.Name if meal else None,
+                "meal_dietarytype": meal.DietaryType if meal else None,
+                "image_url" : meal.ImageURL if meal else None
+            })
+
+        return result

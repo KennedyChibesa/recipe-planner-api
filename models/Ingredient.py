@@ -4,10 +4,10 @@ from extensions import db
 # INGREDIENT
 # =========================
 class Ingredient(db.Model):
-    __tablename__ = "Ingredients"
+    __tablename__ = "Ingredient"
 
     IngredientId = db.Column(db.Integer, primary_key=True)
-    MealId = db.Column(db.Integer, db.ForeignKey("Meals.MealId",ondelete="CASCADE"))
+    MealId = db.Column(db.Integer, db.ForeignKey("Meal.MealId",ondelete="CASCADE"))
 
     Name = db.Column(db.String)
     Quantity = db.Column(db.Integer)

@@ -3,7 +3,14 @@ from extensions import db
 from datetime import datetime
 
 
+
 class MealServices:
+    @staticmethod
+    def total_meals ():
+        meals = MealServices.get_all_meals()
+        
+        return len(meals) 
+    
     @staticmethod
     def get_meal_by_id(id):
         return Meal.query.get(id)
@@ -13,13 +20,12 @@ class MealServices:
         return Meal.query.all()
     
     @staticmethod
-    def add_meal(name , dietary_type):
+    def add_meal(name , dietary_type,image_url):
         meal = Meal(
             Name = name,
             DietaryType  = dietary_type,
-            Description = " ",
+            ImageURL = image_url,
             CreatedAt = datetime.utcnow(),
-
         )
 
         db.session.add(meal)
@@ -48,15 +54,18 @@ class MealServices:
         meal = MealServices.get_meal_by_id(meal_id)
 
         if meal is None:
-            return None
+            return {"status": "NOT_FOUND"}
         
         meal_plans = PlanMealServices.get_meal_plans_using_meal(meal_id)
 
         if meal_plans:
-            return meal_plans
+            return {
+                        "status": "IN_USE",
+                        "meal_plans": meal_plans
+                    }
         
         db.session.delete(meal)
         db.session.commit()
 
-        return True
+        return{ "status": "DELETED"}
 

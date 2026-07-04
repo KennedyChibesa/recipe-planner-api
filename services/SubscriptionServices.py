@@ -23,7 +23,7 @@ class SubscriptionServices :
             return None
 
         subscription = Subscription(
-            Username = username,
+            UserName = username,
             PhoneNumber = phone_number,
             MealPlanId = meal_plan_id,
             Status = 0 ,

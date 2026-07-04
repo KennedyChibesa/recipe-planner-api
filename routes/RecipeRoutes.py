@@ -1,5 +1,6 @@
 from services.RecipeServices import RecipeServices
 from flask import Blueprint,jsonify,render_template,request,redirect
+from routes.AuthRoute import login_required
 
 
 recipe_bp = Blueprint("recipe",__name__)
@@ -8,6 +9,7 @@ recipe_bp = Blueprint("recipe",__name__)
 
 
 @recipe_bp.route("/<int:meal_id>/addrecipe" , methods=["POST"])
+@login_required
 def add_recipe (meal_id):
     recipe_details = request.form
 
@@ -33,6 +35,7 @@ def add_recipe (meal_id):
     ])
 
 @recipe_bp.route("/<int:step_id>/editrecipe" , methods=["POST" ,"GET"])
+@login_required
 def edit_recipe(step_id):
     recipe = RecipeServices.get_step_by_id(step_id)
 
@@ -80,9 +83,8 @@ def get_all_recipe(meal_id):
 
     return jsonify([{"message " : "No recipe found"}])
 
-
-
 @recipe_bp.route("/<int:recipe_id>/deleterecipe",methods = ["DELETE"])
+@login_required
 def delelte_recipe(recipe_id):
     is_deleted = RecipeServices.delete_step(recipe_id)
 

@@ -31,15 +31,15 @@ Meal Plan Details | Meal Planner & Recipe Book
 
                                 <div class="mp-duration">
                                     <i class="fa-regular fa-clock"></i>
-                                    <span>{{ plan.duration }}</span>
+                                    <span>Weekly</span>
                                 </div>
                             </div>
 
-                            <h3>{{ plan.name }}</h3>
+                            <h3>{{ plan.Name }}</h3>
 
-                            <p>{{ plan.description }}</p>
+                            <p>{{ plan.Description }}</p>
 
-                            <a href="{{ url_for('meal_plan_details', id=plan.id) }}" class="mp-view-btn">View Plan</a>
+                            <a href="{{ url_for('mealPlan.get_meal_plan_by_id_withschedule', meal_plan_id=plan.Id) }}">View Plan</a>
                         </div>
                 </div>
                 {% endfor %}
