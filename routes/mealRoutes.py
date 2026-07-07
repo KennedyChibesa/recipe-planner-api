@@ -17,6 +17,32 @@ def get_total_meals():
     return jsonify({"total":total_meals})
 
 
+@meals_bp.route("/getallmeals",methods=["GET"])
+def get_all_meals():
+    meals = MealServices.get_all_meals()
+
+    if meals :
+       return render_template("recipepublic.html",meals = meals , meal_count =  len(meals))
+    
+    return render_template("home.html")
+
+@meals_bp.route("/<int:meal_id>/mealdetails", methods = {"GET"})
+def meal_details (meal_id):
+    meal_details = MealServices.meal_details(meal_id)
+
+    if meal_details is None:
+        return {"message":"Meal not found"}
+
+    if meal_details:
+        return render_template ("recipedetails.html" , meal_details=meal_details)
+
+
+@meals_bp.route("/<int:dietary_type>/filterbydietarytype",methods = ["GET"])
+def filter_by_dietary_type(dietary_type):
+    meals = MealServices.filter_by_dietary_type(dietary_type)    
+    return render_template("recipepublic.html",meals = meals, meal_count = len(meals))
+
+
 
 @meals_bp.route("/getmealswithingrediante", methods=["GET"])
 def get_meals_with_ingrediantes_and_steps():
@@ -26,7 +52,7 @@ def get_meals_with_ingrediantes_and_steps():
         {
             "id": m.MealId,
             "name": m.Name,
-            "dietaryType": m.DietaryType
+            "dietaryType": MealServices.dietary_type(m.DietaryType)
         }
         for m in meals
     ])
@@ -71,7 +97,7 @@ def edit_meal (id):
             {
                 "id": meal.MealId,
                 "name": meal.Name,
-                "dietaryType": meal.DietaryType
+                "dietaryType": MealServices.dietary_type(meal.DietaryType)
             }
         ])
     
@@ -79,7 +105,7 @@ def edit_meal (id):
             {
                 "id": meal.MealId,
                 "name": meal.Name,
-                "dietaryType": meal.DietaryType
+                "dietaryType": MealServices.dietary_type(meal.DietaryType)
             }
         ])
     

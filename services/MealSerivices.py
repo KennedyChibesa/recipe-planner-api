@@ -17,7 +17,14 @@ class MealServices:
     
     @staticmethod
     def get_all_meals():
-        return Meal.query.all()
+        meals = Meal.query.all()
+        return MealServices.convert_to_dict(meals)
+
+        
+    @staticmethod 
+    def filter_by_dietary_type(dietary_type):
+        meals = Meal.query.filter_by(DietaryType = dietary_type).all()
+        return MealServices.convert_to_dict(meals)
     
     @staticmethod
     def add_meal(name , dietary_type,image_url):
@@ -32,6 +39,58 @@ class MealServices:
         db.session.commit()
 
         return meal
+    
+    @staticmethod
+    def meal_details(meal_id):
+        from services.IngredientServices import IngredientServices
+        from services.RecipeServices import RecipeServices
+
+        meal = MealServices.get_meal_by_id(meal_id)
+        ingredients = IngredientServices.get_meal_ingredients(meal_id)
+        recipes = RecipeServices.get_all_steps(meal_id)
+
+        if not meal:
+            return None
+
+        return {
+            "meal_name": meal.Name,
+            "image_url": meal.ImageURL,
+            "meal_dietary_type": MealServices.dietary_type(meal.DietaryType),
+            "recipe": [
+                {
+                    "recipe_id": recipe.RecipeId,
+                    "step_no": recipe.StepNumber,
+                    "instruction":recipe.Instruction
+                }for recipe in recipes
+            ],
+            "ingredients": [
+                {
+                    "id": ingredient.IngredientId,
+                    "name": ingredient.Name,
+                    "quantity":ingredient.Quantity,
+                    "units": ingredient.Units
+                }
+                for ingredient in ingredients
+                ]
+        }
+
+    @staticmethod
+    def convert_to_dict(meals):
+        result = []
+
+        for meal in meals:
+            result.append({
+                    "id": meal.MealId,
+                    "name": meal.Name,
+                    "imgae_url": meal.ImageURL,
+                    "dietary_type": MealServices.dietary_type(meal.DietaryType),
+                    "created_at": meal.CreatedAt,
+                    "ingredient_count": len(meal.ingredients),
+                     "step_count": len(meal.recipes)
+            })
+
+        return result
+
 
     @staticmethod 
     def edit_meal (id , name , dietary_type ):
@@ -68,4 +127,16 @@ class MealServices:
         db.session.commit()
 
         return{ "status": "DELETED"}
+
+    @staticmethod 
+    def dietary_type (dietary_type):
+        if dietary_type == 0 :
+            return "HighProtein"
+        if dietary_type == 1 :
+            return "Vegetarian " 
+        if dietary_type == 2 :
+            return "Balanced"
+        
+
+
 

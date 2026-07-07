@@ -57,12 +57,12 @@ Meal Plan Details | Meal Planner & Recipe Book
 
         <div>
             <img class="mpd-recipe-image"
-                src="{{ url_for('static', filename=p.image_url or 'images/default.png') }}"
+                src="{{p.image_url }}"
                 alt="{{ p.meal_name }}">
         </div>
 
         <div>
-            <a href="{{ url_for('user.view_recipe', meal_id=p.meal_id) }}"
+            <a href="{{ url_for('meals.meal_details', meal_id=p.meal_id)  }}"
                class="mpd-view-recipe-btn">
                 View Recipe
             </a>

@@ -21,7 +21,7 @@ def get_meal_ingredients(meal_id):
         for ingrediant in ingredients
         ])
     
-    return
+    return {"message":"No ingreadiates found"}
 
 @ingredients_bp.route("/<int:meal_id>/addingredient" , methods = ["POST"])
 @login_required

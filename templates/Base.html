@@ -24,7 +24,7 @@
                         <ul>
                             <li><a href="/">Home</a></li>
                             <li><a href="{{ url_for('mealPlan.get_all_meal_plan') }}">Meal Plans</a></li>
-                            <li><a href="">Recipes</a></li>
+                            <li><a href="{{ url_for('meals.get_all_meals') }}">Recipes</a></li>
                             <li><a href="{{ url_for('subscription.subscribe_to_plan') }}">Subscribe</a></li>
                            {# <!-- <li><a href="{{ url_for('admin_login') }}"><img src="{{ url_for('static', filename='images/admin pic.jpeg') }}"></a> </li> -->#}
                         </ul>

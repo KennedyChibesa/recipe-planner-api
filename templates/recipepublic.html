@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}
+Meal Plan Details | Meal Planner & Recipe Book
+{% endblock %}
+{% block extracss %} 
+<link rel="stylesheet" href="{{ url_for('static', filename='css/recipe_public.css') }}">
+{% endblock %}
+{% block body %}
+
+ <div class="page-wrap">
+    <div class="page-hero">
+      <h1>Recipes</h1>
+      <p>Explore our collection of delicious and healthy recipes</p>
+    </div>
+
+  <div class="filter-card">
+    <div class="search-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search recipes..."/>
+    </div>
+    <span class="filter-label">Filter by type:</span>
+      <div class="filter-pills">
+        <a href="{{ url_for('meals.get_all_meals') }}" class="pill">All</a>
+        <a href="{{ url_for('meals.filter_by_dietary_type',dietary_type = 1 ) }}" class="pill" >Vegetarian</a>
+        <a href="{{ url_for('meals.filter_by_dietary_type',dietary_type = 0) }}" class="pill" >High-Protein</a>
+        <a href="{{ url_for('meals.filter_by_dietary_type', dietary_type = 2) }}" class="pill" >Balanced</a>
+      </div>
+  </div>
+
+  <p class="recipes-count">Showing {{meal_count}} recipes</p>
+
+  <div class="recipes-grid">
+     {% for meal in meals %}
+    <a class="recipe-card {{meal.dietary_type}}" href="{{ url_for('meals.meal_details', meal_id=meal.id) }}">
+      <div class="card-img">
+        <img src="{{meal.imgae_url}}" alt="{{meal.name}}" loading="lazy"/>
+        <span class="card-badge badge-{{meal.dietary_type}}">{{meal.dietary_type }}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">{{meal.name}}</div>
+        <div class="card-meta">{{meal.ingredient_count}} ingredients • {{meal.step_count}} steps</div>
+      </div>
+    </a>
+    {% endfor %}
+
+  </div>
+</div>
+
+
+{% endblock %}
+
+

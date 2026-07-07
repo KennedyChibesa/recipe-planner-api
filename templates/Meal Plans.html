@@ -39,7 +39,7 @@ Meal Plan Details | Meal Planner & Recipe Book
 
                             <p>{{ plan.Description }}</p>
 
-                            <a href="{{ url_for('mealPlan.get_meal_plan_by_id_withschedule', meal_plan_id=plan.Id) }}">View Plan</a>
+                            <a class="mp-view-btn" href="{{ url_for('mealPlan.get_meal_plan_by_id_withschedule', meal_plan_id=plan.Id) }}">View Plan</a>
                         </div>
                 </div>
                 {% endfor %}

@@ -10,4 +10,4 @@ import enum
 class DietaryType(enum.Enum):
     HighProtein = 0
     Vegetarian = 1
-    Vegan = 2
+    Balanced = 2

@@ -15,3 +15,9 @@ def view_recipe(meal_id):
     ingredient = IngredientServices.get_meal_ingredients(meal_id)
 
     return render_template("",meal=meal,recipe=recipe,ingredient=ingredient)
+
+@user_bp.route("/getallmeals",methods=["GET"])
+def get_all_meals ():
+    meals = MealServices.get_all_meals()
+    return render_template("recipe-public_1.html",meals=meals)
+    
