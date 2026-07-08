@@ -35,7 +35,6 @@ def get_all_meal_plan():
 
     return  render_template("Meal Plans.html",meal_plans = meal_plans)
 
-
 @meal_plan_bp.route("/<int:meal_plan_id>/getbyidmealplan" , methods=["GET"])
 def get_meal_plan_by_id(meal_plan_id):
     meal_plans = MealPlanServices.get_all_meal_plans()
@@ -49,7 +48,7 @@ def get_meal_plan_by_id_withschedule(meal_plan_id):
     return render_template("Meal Plan Details.html",plan = meal_plan)
 
 @meal_plan_bp.route("/addmealplan", methods=["POST"])
-@login_required
+# @login_required
 def add_meal_plan():
 
     name = request.form.get("Name")
@@ -110,7 +109,7 @@ def add_meal_plan():
    
     
 @meal_plan_bp.route("/<int:meal_plan_id>/deletemealplan", methods = ["DELETE"])
-@login_required
+# @login_required
 def delete_meal_plan(meal_plan_id):
     result = MealPlanServices.delete_meal_plan(meal_plan_id)
 
@@ -125,6 +124,7 @@ def delete_meal_plan(meal_plan_id):
 
 
 @meal_plan_bp.route("<int:meal_plan_id>/editmealplan" , methods = ["POST","GET"])
+# @login_required
 def edit_meal_plan(meal_plan_id):
     plan = MealPlanServices.get_meal_plan_with_schedule(meal_plan_id)
 

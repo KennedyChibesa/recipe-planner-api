@@ -5,13 +5,13 @@ from werkzeug.utils import secure_filename
 import os
 
 UPLOAD_FOLDER = "static/images/meals"
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 meals_bp = Blueprint("meals", __name__)
 
 #tested
 
 @meals_bp.route("/gettotalmeals")
-@login_required
 def get_total_meals():
     total_meals = MealServices.total_meals()
     return jsonify({"total":total_meals})
@@ -23,6 +23,7 @@ def get_all_meals():
 
     if meals :
        return render_template("recipepublic.html",meals = meals , meal_count =  len(meals))
+        
     
     return render_template("home.html")
 
@@ -35,7 +36,7 @@ def meal_details (meal_id):
 
     if meal_details:
         return render_template ("recipedetails.html" , meal_details=meal_details)
-
+    
 
 @meals_bp.route("/<int:dietary_type>/filterbydietarytype",methods = ["GET"])
 def filter_by_dietary_type(dietary_type):
@@ -57,7 +58,6 @@ def get_meals_with_ingrediantes_and_steps():
         for m in meals
     ])
 @meals_bp.route("/<int:id>/deletemeal", methods=["DELETE"])
-@login_required
 def delete_meal(id):
     deleted = MealServices.delete_meal(id)
 
@@ -73,7 +73,7 @@ def delete_meal(id):
 
 
 @meals_bp.route("/<int:id>/editmeal" , methods=['GET','POST'])
-@login_required
+
 def edit_meal (id):
     meal = MealServices.get_meal_by_id(id)
 
@@ -112,7 +112,6 @@ def edit_meal (id):
 
 
 @meals_bp.route("/createmeal", methods=['POST'])
-@login_required
 def create_meal():
 
     meal_details = request.form
@@ -142,7 +141,35 @@ def create_meal():
         "imageURL": m.ImageURL
     })
 
+@meals_bp.route("/<int:meal_id>/editmealimage", methods=["POST"])
+def edit_meal_image(meal_id):
+    file = request.files.get("image")
 
+    if not file or file.filename == "":
+        return {"message": "No image uploaded"}
+
+    meal = MealServices.get_meal_by_id(meal_id)
+    if not meal:
+        return {"message": "Meal does not exist"}
+
+    filename = secure_filename(file.filename)
+    path = os.path.join(UPLOAD_FOLDER, filename)
+
+    os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+    file.save(path)
+
+    image_url = f"/static/images/meals/{filename}"
+
+    saved = MealServices.edit_meal_in_db(meal_id, image_url)
+
+    if not saved:
+        MealServices.delete_image_file(image_url)
+        return {"message": "Error occurred while saving the file"}
+
+    MealServices.delete_image_file(meal.ImageURL)
+
+    return {"message": "saved", "imageURL": image_url}
 
     
     

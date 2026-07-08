@@ -24,7 +24,6 @@ def get_meal_ingredients(meal_id):
     return {"message":"No ingreadiates found"}
 
 @ingredients_bp.route("/<int:meal_id>/addingredient" , methods = ["POST"])
-@login_required
 def add_ingrediant(meal_id):
     ingredients_details = request.form
 
@@ -47,7 +46,7 @@ def add_ingrediant(meal_id):
         ])
 
 @ingredients_bp.route("/<int:id>/deleteingredient" , methods = ["DELETE"])
-@login_required
+
 def delete_ingrediant(id):
     is_deleted = IngredientServices.delete_ingredient(id)
 
@@ -57,7 +56,6 @@ def delete_ingrediant(id):
     return jsonify([{"message" : "deleted successfully"}])
 
 @ingredients_bp.route("/<int:ingredient_id>/editingredient" , methods = ["POST", "GET"])
-@login_required
 def edit_ingredient(ingredient_id):
     ingredients = IngredientServices.get_ingredient(ingredient_id)
     if ingredients  is None:

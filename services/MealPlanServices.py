@@ -36,8 +36,8 @@ class MealPlanServices:
                 },
                 "schedule": [
                     {
-                        "day": item.DayOfWeek,
-                        "meal_id": item.MealId
+                        "day": item["day"],
+                        "meal_id": item["meal_id"]
                     }
                     for item in schedule
                 ]
@@ -47,6 +47,7 @@ class MealPlanServices:
     
     @staticmethod
     def get_meal_plan_with_schedule(meal_plan_id):
+        from  services.MealSerivices import MealServices
         from services.PlanMealServices import PlanMealServices
 
         meal_plan = Mealplan.query.get(meal_plan_id)
@@ -68,7 +69,7 @@ class MealPlanServices:
                     "day": item["day"],
                     "meal_id": item["meal_id"],
                      "meal_name": item["meal_name"] ,
-                    "meal_dietarytype": item['meal_dietarytype'],
+                    "meal_dietarytype": MealServices.dietary_type(item['meal_dietarytype']),
                      "image_url" : item["image_url"]
                 }
                 for item in schedule

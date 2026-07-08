@@ -34,7 +34,7 @@ Meal Plan Details | Meal Planner & Recipe Book
      {% for meal in meals %}
     <a class="recipe-card {{meal.dietary_type}}" href="{{ url_for('meals.meal_details', meal_id=meal.id) }}">
       <div class="card-img">
-        <img src="{{meal.imgae_url}}" alt="{{meal.name}}" loading="lazy"/>
+        <img src="{{meal.image_url}}" alt="{{meal.name}}" loading="lazy"/>
         <span class="card-badge badge-{{meal.dietary_type}}">{{meal.dietary_type }}</span>
       </div>
       <div class="card-body">

@@ -1,6 +1,7 @@
 from models.Meal import Meal
 from extensions import db
 from datetime import datetime
+import os
 
 
 
@@ -82,7 +83,7 @@ class MealServices:
             result.append({
                     "id": meal.MealId,
                     "name": meal.Name,
-                    "imgae_url": meal.ImageURL,
+                    "image_url": meal.ImageURL,
                     "dietary_type": MealServices.dietary_type(meal.DietaryType),
                     "created_at": meal.CreatedAt,
                     "ingredient_count": len(meal.ingredients),
@@ -123,6 +124,7 @@ class MealServices:
                         "meal_plans": meal_plans
                     }
         
+        MealServices.delete_image_file(meal.ImageURL)
         db.session.delete(meal)
         db.session.commit()
 
@@ -137,6 +139,27 @@ class MealServices:
         if dietary_type == 2 :
             return "Balanced"
         
+    @staticmethod
+    def delete_image_file(image_url):
+        if image_url:
+            image_path = image_url.lstrip("/")  
+            if os.path.exists(image_path):
+                os.remove(image_path)
 
+                return True
+            
+        return False
+            
+    @staticmethod
+    def edit_meal_image_in_db(meal_id, image_url):
+        meal = MealServices.get_meal_by_id(meal_id)
 
+        if not meal :
+            return False
+        
 
+        meal.ImageURL = image_url
+
+        db.session.commit()
+
+        return True
