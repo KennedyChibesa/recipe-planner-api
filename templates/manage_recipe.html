@@ -1,0 +1,241 @@
+{% extends "adminbase.html" %}
+ {% block title %}Meal Planning Admin — Manage Recipes{% endblock %}
+{% block extracss %} <link rel="stylesheet"  href="{{ url_for('static', filename='css/manage_recipe.css') }}"> {% endblock %}
+{% block body %}
+
+<div class="admin-main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <span class="topbar-title">Meal Planning Admin</span>
+    </div>
+    <div class="topbar-right">
+      <a class="view-site" href="#">View Site</a>
+      <div class="avatar ">A</div>
+    </div>
+  </div>
+
+  <div class="page" >
+
+    <div class="page-header card-relative">
+      <h1>Manage Recipes</h1>
+      <p>Define ingredients and cooking steps for each meal</p>
+    </div>
+
+    <div class="card">
+      <label class="field-label" for="mealSelect">Select Meal</label>
+      <select class="meal-select" id="mealSelect" onchange="onMealChange()">
+        <option value="" selected disabled hidden>Choose a meal to edit its recipe</option>
+              {% for meal in meal_list %}
+                  <option value="{{ meal.meal_id }}"  data-meal-id="{{ meal.meal_id }}">
+                      {{ meal.meal_name}}
+                  </option>
+              {% endfor %}
+      </select>
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      Select a meal above to edit its recipe
+    </div>
+
+    <div id="recipeEditor" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <h2>Ingredients</h2>
+                <button type="button" class="add-btn" onclick="openIngredientModal()">
+            Add Ingredient
+          </button>
+        </div>
+        <div id="ingredientList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Cooking Steps</h2>
+          <button   type="button" class="add-btn" onclick="openStepModal()">
+            Add Step
+          </button>
+        </div>
+        <div id="stepList"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Ingredient Modal -->
+  <div class="modal-overlay" id="ingredientModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="ingredientModalTitle">Add Ingredient</h2>
+
+        <button
+          type="button"
+          class="modal-close"
+          onclick="closeIngredientModal()"
+          aria-label="Close"
+        >
+        &times;
+        </button>
+      </div>
+
+      <form id="ingredientForm" onsubmit="saveIngredient(event)">
+        <div class="modal-field">
+          <label for="ingredientName">Ingredient name</label>
+          <input type="text" id="ingredientName" placeholder="Example: Brown rice" required>
+        </div>
+
+        <div class="ingredient-details">
+          <div class="modal-field">
+            <label for="ingredientQuantity">Quantity</label>
+            <input
+              type="number"
+              id="ingredientQuantity"
+              placeholder="Example: 2"
+              min="0"
+              step="0.01"
+              required
+            >
+          </div>
+
+          <div class="modal-field">
+            <label for="ingredientUnit">Unit</label>
+
+            <select id="ingredientUnit" required>
+              <option value="">Select unit</option>
+              <option value="piece">Piece</option>
+              <option value="pieces">Pieces</option>
+              <option value="cup">Cup</option>
+              <option value="cups">Cups</option>
+              <option value="tablespoon">Tablespoon</option>
+              <option value="tablespoons">Tablespoons</option>
+              <option value="teaspoon">Teaspoon</option>
+              <option value="teaspoons">Teaspoons</option>
+              <option value="gram">Gram</option>
+              <option value="grams">Grams</option>
+              <option value="kilogram">Kilogram</option>
+              <option value="kilograms">Kilograms</option>
+              <option value="millilitre">Millilitre</option>
+              <option value="millilitres">Millilitres</option>
+              <option value="litre">Litre</option>
+              <option value="litres">Litres</option>
+              <option value="slice">Slice</option>
+              <option value="slices">Slices</option>
+              <option value="pinch">Pinch</option>
+              <option value="to taste">To taste</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="cancel-btn"
+            onclick="closeIngredientModal()"
+          >
+            Cancel
+          </button>
+
+          <button type="submit" class="modal-save-btn">
+            Save Ingredient
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cooking Step Modal -->
+  <div class="modal-overlay" id="stepModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="stepModalTitle">Add Cooking Step</h2>
+
+        <button
+          type="button"
+          class="modal-close"
+          onclick="closeStepModal()"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="stepForm" onsubmit="saveStep(event)">
+        <div class="modal-field">
+          <label for="stepDescription">Step description</label>
+
+          <textarea
+            id="stepDescription"
+            placeholder="Describe what should be done in this step"
+            required
+          ></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="cancel-btn"
+            onclick="closeStepModal()"
+          >
+            Cancel
+          </button>
+
+          <button type="submit" class="modal-save-btn">
+            Save Step
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Reusable Ingredient Row -->
+  <template id="ingredientRowTemplate">
+    <div class="ingredient-row">
+      <div class="ingredient-content">
+        <span class="ingredient-name"></span>
+        <span class="ingredient-quantity"></span>
+      </div>
+
+      <div class="item-actions">
+        <button type="button" class="edit-btn ingredient-edit-btn">
+          Edit
+        </button>
+
+        <button type="button" class="icon-btn ingredient-delete-btn" aria-label="Delete ingredient">
+          Delete
+          
+        </button>
+      </div>
+    </div>
+  </template>
+
+  <!-- Reusable Cooking Step Row -->
+  <template id="stepRowTemplate">
+    <div class="step-block">
+      <div class="step-block-header">
+        <span class="step-number"></span>
+
+        <div class="item-actions">
+          <button type="button" class="edit-btn step-edit-btn">
+            Edit
+          </button>
+
+          <button type="button" class="step-delete step-delete-btn" aria-label="Delete step">
+            Delete
+          </button>
+        </div>
+      </div>
+      <p class="step-description"></p>
+    </div>
+  </template>
+
+</div>
+<script>
+window.recipeUrls = {
+        getAllRecipes:
+            "{{ url_for('adminrecipe.get_all_recipes') }}"
+    };</script>
+  {% endblock %}
+
+{% block extrajs %} <script src="{{ url_for('static', filename='js/manage_recipe.js') }}"></script> {% endblock %}

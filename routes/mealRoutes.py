@@ -44,7 +44,6 @@ def filter_by_dietary_type(dietary_type):
     return render_template("recipepublic.html",meals = meals, meal_count = len(meals))
 
 
-
 @meals_bp.route("/getmealswithingrediante", methods=["GET"])
 def get_meals_with_ingrediantes_and_steps():
 

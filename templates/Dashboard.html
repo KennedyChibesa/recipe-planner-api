@@ -1,72 +1,7 @@
-<!DOCTYPE html>
-<html>
-    <!-- <link rel="icon" type="image/png" href="images/favicon.png"> -->
-    <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Meal Planner & Recipe Book</title>
-        <link rel="stylesheet" href="/templates/static css/admin.css">
-        <link rel="stylesheet" href="/templates/static css/dashboard.css">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-        <script src="https://kit.fontawesome.com/17207e0935.js" crossorigin="anonymous"></script>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=local_dining" />
-    </head>
+{% extends "adminbase.html" %}
+{% block body %}
 
-    <body>
-
-        <div class="admin-layout">
-
-            <aside class="sidebar" id="sidebar">
-                <div class="sidebar-logo">
-                    <i class="fa-solid fa-utensils"></i>
-                    <span>Admin Panel</span>
-                </div>
-
-                <nav class="sidebar-nav">
-                    <ul>
-                        <li class="active">
-                            <a href="dashboard.html">
-                                <i class="fa-solid fa-table-columns"></i>
-                                Dashboard
-                            </a>
-                        </li>
-                        <li>
-                            <a href="">
-                                <i class="fa-solid fa-utensils"></i>
-                                Meals
-                            </a>
-                        </li>
-                        <li>
-                            <a href="">
-                                <i class="fa-solid fa-book-open"></i>
-                                Recipes
-                            </a>
-                        </li>
-                        <li>
-                            <a href="">
-                                <i class="fa-regular fa-calendar"></i>
-                                Meal Plans
-                            </a>
-                        </li>
-                        <li>
-                            <a href="">
-                                <i class="fa-solid fa-users"></i>
-                                Users / Subscriptions
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
-
-                <div class="sidebar-logout">
-                    <a href="Admin Login.html">
-                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                        Logout
-                    </a>
-                </div>
-            </aside>
-
-            <!-- ── Main area ── -->
+ <!-- ── Main area ── -->
             <div class="admin-main">
 
                 <!-- Top bar -->
@@ -116,7 +51,4 @@
             </div>
         </div>
 
-        <script src="dashboard.js"></script>
- 
-    </body>
-</html>
+{% endblock %}

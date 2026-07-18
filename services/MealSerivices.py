@@ -57,7 +57,7 @@ class MealServices:
             "meal_name": meal.Name,
             "image_url": meal.ImageURL,
             "meal_dietary_type": MealServices.dietary_type(meal.DietaryType),
-            "recipe": [
+            "steps": [
                 {
                     "recipe_id": recipe.RecipeId,
                     "step_no": recipe.StepNumber,
@@ -74,6 +74,42 @@ class MealServices:
                 for ingredient in ingredients
                 ]
         }
+    
+    @staticmethod
+    def all_meal_details():
+        from services.IngredientServices import IngredientServices
+        from services.RecipeServices import RecipeServices
+
+        meals = Meal.query.all()
+        result = []
+
+        for meal in meals:
+            ingredients = IngredientServices.get_meal_ingredients(meal.MealId)
+            recipes = RecipeServices.get_all_steps(meal.MealId)
+
+            result.append({
+                "meal_id":meal.MealId,
+                "meal_name": meal.Name,
+                "ingredients": [
+                    {
+                        "id": ingredient.IngredientId,
+                        "name": ingredient.Name,
+                        "quantity": ingredient.Quantity,
+                        "unit": ingredient.Units
+                    }
+                    for ingredient in ingredients
+                ],
+                "steps": [
+                        {
+                            "id": recipe.RecipeId,
+                            "step_no": recipe.StepNumber,
+                            "description": recipe.Instruction
+                        }
+                        for recipe in recipes
+                    ]
+            })
+
+        return result
 
     @staticmethod
     def convert_to_dict(meals):
