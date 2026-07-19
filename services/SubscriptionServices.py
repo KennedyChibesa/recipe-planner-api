@@ -3,6 +3,10 @@ from datetime import datetime
 from extensions import db
 from models.Subscription import Subscription
 
+# status
+# Inactive = 0
+# Active = 1
+
 class SubscriptionServices :
     @staticmethod
     def get_subscriber_by_id(id):
@@ -12,6 +16,31 @@ class SubscriptionServices :
             return None
         
         return  subscriber
+    
+    @staticmethod 
+    def deactivate_account (user_id):
+        user =SubscriptionServices.get_subscriber_by_id(user_id)
+
+        if not user :
+            return False
+        
+        user.Status = 0 
+
+        db.session.commit()
+
+        return True
+    @staticmethod 
+    def activate_account (user_id):
+        user =SubscriptionServices.get_subscriber_by_id(user_id)
+
+        if not user :
+            return False
+        
+        user.Status = 1
+
+        db.session.commit()
+
+        return True
 
 
     @staticmethod 
@@ -42,8 +71,27 @@ class SubscriptionServices :
         if subscribers is None:
             return None
         
-        return subscribers
-    
+        result = []
+
+        for subscriber in subscribers:
+            status = "Inactive"
+            if subscriber.Status == 1:
+                status = "Active"
+
+            result.append({
+                    "id": subscriber.SubscriptionId,
+                    "name" : subscriber.UserName,
+                    "phone": subscriber.PhoneNumber,
+                    "status": status,
+                    "planId" : subscriber.MealPlanId,
+                    "subscriptionDate": (
+                subscriber.CreatedAt.isoformat()
+                if subscriber.CreatedAt
+                else None
+            ),
+            })
+
+        return result    
     @staticmethod
     def delete_subscription(id):
         subscription = SubscriptionServices.get_subscriber_by_id(id)
@@ -56,31 +104,3 @@ class SubscriptionServices :
 
         return True
     
-    @staticmethod
-    def subscription_information():
-        subscribers = SubscriptionServices.view_all_subscribers()
-
-        total_active = 0
-        total_inactive = 0
-        total_subscribers = 0
-
-        if not subscribers:
-            return {
-                "total_subscribers": 0,
-                "total_active": 0,
-                "total_inactive": 0
-            }
-
-        for subscriber in subscribers:
-            total_subscribers += 1
-
-            if subscriber.Status == 1:
-                total_active += 1
-            elif subscriber.Status == 0:
-                total_inactive += 1
-
-        return {
-            "total_subscribers": total_subscribers,
-            "total_active": total_active,
-            "total_inactive": total_inactive
-        }

@@ -26,25 +26,10 @@ def subscribe_to_plan():
         meal_plan_id = int(meal_plan_id)
 
 
-        SubscriptionServices.subscribe_to_meal_plan(username , phone_number,meal_plan_id)
+        subscription =SubscriptionServices.subscribe_to_meal_plan(username , phone_number,meal_plan_id)
+
+        if not subscription:
+            return render_template("");
         return render_template('subscribesuccess.html',username=username,meal_plan=meal_plan)
     
-@subscription_bp.route("/getallsubscribers", methods = ['GET'])
-@login_required
-def get_all_subscribers():
-        subscribers = SubscriptionServices.view_all_subscribers()
-        stats = SubscriptionServices.subscription_information()
-        return render_template("", subscribers = subscribers,stats = stats )
-
-@subscription_bp.route("/<int:id>/getsubscriber",methods = ['POST'])
-@login_required
-def get_subsriber(id):
-     subscriber = SubscriptionServices.get_subscriber_by_id(id)
-     return render_template("", subscriber = subscriber)
-
-@subscription_bp.route("/<int:id>/deletesubscription",methods = ['POST'])
-@login_required
-def delete_subscription(id):
-     deleted = SubscriptionServices.delete_subscription(id)
-     return render_template("")
 

@@ -2,22 +2,7 @@
  {% block title %}Meal Planning Admin — Manage Recipes{% endblock %}
 {% block extracss %} <link rel="stylesheet"  href="{{ url_for('static', filename='css/manage_recipe.css') }}"> {% endblock %}
 {% block body %}
-
-<div class="admin-main">
-  <div class="topbar">
-    <div class="topbar-left">
-      <button class="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-      <span class="topbar-title">Meal Planning Admin</span>
-    </div>
-    <div class="topbar-right">
-      <a class="view-site" href="#">View Site</a>
-      <div class="avatar ">A</div>
-    </div>
-  </div>
-
-  <div class="page" >
+    <div class="page" >
 
     <div class="page-header card-relative">
       <h1>Manage Recipes</h1>
@@ -229,8 +214,6 @@
       <p class="step-description"></p>
     </div>
   </template>
-
-</div>
 <script>
 window.recipeUrls = {
         getAllRecipes:

@@ -1,0 +1,333 @@
+/* ============================================================
+   users.css  –  Users / Subscriptions admin page
+   admin.css already handles sidebar, topbar, admin-card,
+   admin-page-header, stat-card__label, stat-card__value.
+   This file only adds what is new on this page.
+   ============================================================ */
+
+/* ── Search bar ── */
+
+/* Add to users.css - ensure proper spacing in table */
+body{
+    font-family: 'Inter', sans-serif;
+}
+.users-table td {
+    padding: 14px 22px;
+    color: rgba(26, 26, 26, 0.75);
+    vertical-align: middle;
+}
+
+/* Ensure action buttons align properly */
+.users-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 120px; /* Ensure minimum width for actions column */
+}
+
+/* Fix stat cards padding */
+.users-stats-grid .admin-card {
+    padding: 20px 24px;
+}
+
+/* Ensure search wrap has proper padding */
+.users-search-wrap {
+    padding: 16px 20px;
+    margin-bottom: 20px; /* Add spacing below search */
+}
+
+.users-search-wrap {
+    padding: 16px 20px;
+}
+
+.users-search-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.users-search-icon {
+    position: absolute;
+    left: 12px;
+    color: rgba(26, 26, 26, 0.35);
+    font-size: 0.9rem;
+}
+
+.users-search-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px 0 36px;
+    border: 1px solid rgb(229, 231, 235);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #111827;
+    background: #f9fafb;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.users-search-input:focus {
+    border-color: rgb(16, 185, 129);
+    background: white;
+}
+
+/* ── Stats grid (3 columns) ── */
+.users-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Colour overrides for active/inactive counts */
+.users-stat-active {
+    color: rgb(16, 185, 129) !important;
+}
+
+.users-stat-inactive {
+    color: rgba(26, 26, 26, 0.35) !important;
+}
+
+/* ── Table wrapper ── */
+.users-table-wrap {
+    padding: 0;
+    overflow: hidden;
+}
+
+.users-table-scroll {
+    overflow-x: auto;
+}
+
+/* ── Table ── */
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.users-table thead tr {
+    border-bottom: 1px solid rgb(229, 231, 235);
+    background-color: #f9fafb;
+}
+
+.users-table th {
+    text-align: left;
+    padding: 14px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.users-th-right {
+    text-align: right !important;
+}
+
+.users-table tbody tr {
+    border-bottom: 1px solid rgb(243, 244, 246);
+    transition: background 0.12s;
+}
+
+.users-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.users-table tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+.users-table td {
+    padding: 14px 22px;
+    color: rgba(26, 26, 26, 0.75);
+    vertical-align: middle;
+}
+
+.users-td-name {
+    font-weight: 500;
+    color: #111827;
+    margin: 0;
+    font-size: 14px;
+}
+
+.users-td-phone {
+    font-size: 12px;
+    color: rgba(26, 26, 26, 0.45);
+    margin: 2px 0 0 0;
+}
+
+/* ── Status badge ── */
+.status-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-active {
+    background-color: rgba(9, 239, 162, 0.172);
+    color: rgb(16, 185, 129);
+}
+
+.status-inactive {
+    background-color: rgb(243, 244, 246);
+    color: rgba(26, 26, 26, 0.45);
+}
+
+/* ── Action buttons ── */
+.users-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.users-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    font-family: 'Inter', sans-serif;
+}
+
+.users-btn-view {
+    background: white;
+    border: 1px solid rgb(209, 213, 219);
+    color: #374151;
+}
+
+.users-btn-view:hover {
+    background: #f9fafb;
+    border-color: rgb(156, 163, 175);
+}
+
+.users-btn-status{
+    background: white;
+    border: 1px solid rgba(220, 38, 38, 0.4);
+    color: rgb(220, 38, 38);
+}
+
+.users-btn-status:hover {
+    background: rgba(220, 38, 38, 0.05);
+}
+
+/* ── No results ── */
+.users-no-results {
+    text-align: center;
+    padding: 48px 0;
+    background: #f9fafb;
+}
+
+.users-no-results p {
+    color: rgba(26, 26, 26, 0.45);
+    font-size: 14px;
+    margin: 0;
+    text-align: center;
+}
+
+/* ── Modal overlay ── */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+/* ── Modal box ── */
+.modal-box {
+    background: white;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 460px;
+    margin: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 24px 24px 0 24px;
+}
+
+.modal-header h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 4px 0;
+    text-align: left;
+}
+
+.modal-header p {
+    font-size: 0.82rem;
+    color: rgba(26, 26, 26, 0.5);
+    margin: 0;
+    text-align: left;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: rgba(26, 26, 26, 0.45);
+    padding: 2px 4px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.modal-close:hover {
+    color: #111827;
+}
+
+/* ── Modal body ── */
+.modal-body {
+    padding: 20px 24px 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.modal-field-label {
+    font-size: 12px;
+    color: rgba(26, 26, 26, 0.5);
+    font-weight: 500;
+    margin: 0 0 3px 0;
+    text-align: left;
+}
+
+.modal-field-value {
+    font-size: 14px;
+    color: #111827;
+    font-weight: 500;
+    margin: 0;
+    text-align: left;
+}
+
+/* ── Responsive ── */
+@media screen and (max-width: 1024px) {
+    .users-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .users-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .modal-box {
+        margin: 12px;
+    }
+}

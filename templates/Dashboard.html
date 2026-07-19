@@ -2,19 +2,7 @@
 {% block body %}
 
  <!-- ── Main area ── -->
-            <div class="admin-main">
-
-                <!-- Top bar -->
-                <header class="topbar">
-                    <button class="hamburger" id="hamburger">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                    <h1>Meal Planning Admin</h1>
-                    <div class="topbar-right">
-                        <a href="Index.html" class="view-site-link">View Site</a>
-                        <div class="admin-avatar">A</div>
-                    </div>
-                </header>
+            
 
                 <!-- Page content -->
                 <div class="admin-page">
@@ -48,7 +36,13 @@
 
                     </div>
                 </div>
-            </div>
         </div>
+
+        <script>
+                window.dashboardUrls = {
+                        recent_activity:
+                            "{{ url_for('adminsubscription.recent_activity') }}",
+                        
+            };</script>
 
 {% endblock %}

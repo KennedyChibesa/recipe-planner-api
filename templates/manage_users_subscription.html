@@ -1,0 +1,99 @@
+{% extends "adminbase.html" %}
+{% block title %}  <title>Users & Subscriptions | Meal Planner Admin</title>  {% endblock %}
+{% block extracss %}<link rel="stylesheet"  href="{{ url_for('static', filename='css/manage_user_subscription.css') }}">{% endblock %}
+{% block body %}
+
+ <!-- ── Main area ── -->
+            
+
+                <!-- Page heading -->
+                    <div class="admin-page-header">
+                        <h2>Users / Subscriptions</h2>
+                        <p>Manage user subscriptions and account details</p>
+                    </div>
+
+                    <!-- Search bar -->
+                    <div class="admin-card users-search-wrap">
+                        <div class="users-search-inner">
+                            <i class="fa-solid fa-magnifying-glass users-search-icon"></i>
+                            <input
+                                type="text"
+                                id="search-input"
+                                class="users-search-input"
+                                placeholder="Search users by name or email..."
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Stat cards -->
+                    <div class="users-stats-grid">
+                        <div class="admin-card">
+                            <p class="stat-card__label">Total Users</p>
+                            <p class="stat-card__value" id="stat-total">0</p>
+                        </div>
+                        <div class="admin-card">
+                            <p class="stat-card__label">Active Subscriptions</p>
+                            <p class="stat-card__value users-stat-active" id="stat-active">0</p>
+                        </div>
+                        <div class="admin-card">
+                            <p class="stat-card__label">Inactive</p>
+                            <p class="stat-card__value users-stat-inactive" id="stat-inactive">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Users table -->
+                    <div class="admin-card users-table-wrap">
+                        <div class="users-table-scroll">
+                            <table class="users-table" id="users-table">
+                                <thead>
+                                    <tr>
+                                        <th>User Name</th>
+                                        <th>Plan</th>
+                                        <th>Status</th>
+                                        <th>Joined</th>
+                                        <th class="users-th-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-tbody">
+                                    <!-- filled by users.js -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- No results message -->
+                        <div class="users-no-results" id="users-no-results" style="display: none;">
+                            <p>No users found matching your search.</p>
+                        </div>
+                    </div>
+
+                    {% block modals %}
+                     <!-- ── User Details Modal ── -->
+                        <div class="modal-overlay" id="modal-overlay">
+                            <div class="modal-box">
+                                <div class="modal-header">
+                                    <div>
+                                        <h3>User Details</h3>
+                                        <p>View detailed information about this user's subscription.</p>
+                                    </div>
+                                    <button class="modal-close" id="modal-close">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                                <div class="modal-body" id="modal-body">
+                                    <!-- filled by users.js when a row is clicked -->
+                                </div>
+                            </div>
+                        </div>
+                    {% endblock %}
+                <script>
+                window.subscriptionUrls = {
+                        get_all_subscribers_and_mealplans:
+                            "{{ url_for('adminsubscription.get_all_subscribers_and_mealplans') }}",
+                        deactivate_subscription:
+                            "{{ url_for('adminsubscription.deactivate_subscription', user_id=0) }}",
+                        activate_subscription:
+                            "{{ url_for('adminsubscription.activate_subscription', user_id=0) }}"
+            };</script>
+{% endblock %}
+{% block extrajs %}<script src="{{ url_for('static', filename='js/manage_users_subscription.js') }}"></script> {% endblock %}
+

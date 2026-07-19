@@ -32,7 +32,7 @@
                 <ul>
 
                     <li>
-                        <a href="#">
+                        <a href="{{ url_for('adminsubscription.dashboard') }}">
                             <i class="fa-solid fa-table-columns"></i>
                             Dashboard
                         </a>
@@ -60,7 +60,7 @@
                     </li>
 
                     <li>
-                        <a href="#">
+                        <a href="{{ url_for('adminsubscription.manage_users_subscriptions') }}">
                             <i class="fa-solid fa-users"></i>
                             Users / Subscriptions
                         </a>
@@ -77,14 +77,26 @@
             </div>
 
         </aside>
+        <div class="admin-main">
 
+                <!-- Top bar -->
+                <header class="topbar">
+                    <button class="hamburger" id="hamburger">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1>Meal Planning Admin</h1>
+                    <div class="topbar-right">
+                        <a href="Index.html" class="view-site-link">View Site</a>
+                        <div class="admin-avatar">A</div>
+                    </div>
+                </header>
         {% block body %}
         {% endblock %}
-
+        </div>
+        {% block modals %}
+        {% endblock %}
     </div>
-
-    {% block extrajs %}
-    {% endblock %}
+{% block extrajs %} <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script> {% endblock %}
 
 </body>
 </html>
