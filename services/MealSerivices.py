@@ -5,6 +5,8 @@ import os
 
 
 
+
+
 class MealServices:
     @staticmethod
     def total_meals ():
@@ -130,41 +132,61 @@ class MealServices:
 
 
     @staticmethod 
-    def edit_meal (id , name , dietary_type ):
-        meal = MealServices.get_meal_by_id(id)
+    def edit_meal (meal_id , name , dietary_type ,image_url ):
+        meal = MealServices.get_meal_by_id(meal_id)
 
         if meal is None :
             return None
         
         meal.Name = name 
         meal.DietaryType = dietary_type
+        meal.ImageURL = image_url
 
         db.session.commit()
 
         return meal
     
 
-    @staticmethod 
-    def delete_meal (meal_id):
-        from services.PlanMealServices import PlanMealServices
+    @staticmethod
+    def delete_meal(meal_id):
+        from services.MealPlanServices import MealPlanServices
+
         meal = MealServices.get_meal_by_id(meal_id)
 
         if meal is None:
-            return {"status": "NOT_FOUND"}
-        
-        meal_plans = PlanMealServices.get_meal_plans_using_meal(meal_id)
+            return {
+                "status": "NOT_FOUND"
+            }
+
+        meal_plans = MealPlanServices.get_meal_plan_by_id(meal_id)
 
         if meal_plans:
             return {
-                        "status": "IN_USE",
-                        "meal_plans": meal_plans
-                    }
-        
-        MealServices.delete_image_file(meal.ImageURL)
-        db.session.delete(meal)
-        db.session.commit()
+                "status": "IN_USE",
+                "meal_plans": meal_plans
+            }
 
-        return{ "status": "DELETED"}
+        try:
+            image_url = meal.ImageURL
+
+            db.session.delete(meal)
+            db.session.commit()
+
+            if image_url:
+                MealServices.delete_image_file(image_url)
+
+            return {
+                "status": "DELETED"
+            }
+
+        except Exception as error:
+            db.session.rollback()
+
+            print("Delete meal error:", error)
+
+            return {
+                "status": "DELETE_FAILED"
+            }
 
     @staticmethod 
     def dietary_type (dietary_type):
@@ -175,27 +197,22 @@ class MealServices:
         if dietary_type == 2 :
             return "Balanced"
         
+    @staticmethod 
+    def dietary_type_reverse (dietary_type):
+        if dietary_type == "HighProtein" :
+            return 0
+        if dietary_type == "Vegetarian" :
+            return  1
+        if dietary_type == "Balanced" :
+            return 2
+        
     @staticmethod
     def delete_image_file(image_url):
         if image_url:
             image_path = image_url.lstrip("/")  
             if os.path.exists(image_path):
                 os.remove(image_path)
-
                 return True
             
         return False
             
-    @staticmethod
-    def edit_meal_image_in_db(meal_id, image_url):
-        meal = MealServices.get_meal_by_id(meal_id)
-
-        if not meal :
-            return False
-        
-
-        meal.ImageURL = image_url
-
-        db.session.commit()
-
-        return True

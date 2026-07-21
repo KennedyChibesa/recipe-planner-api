@@ -30,6 +30,8 @@ app.register_blueprint(user_bp,url_prefix="/user")
 app.register_blueprint(admin_subscription_bp,url_prefix="/admin/subscription")
 app.register_blueprint(admin_ingredients_bp, url_prefix="/admin/ingrediantes" )
 app.register_blueprint(admin_recipe_bp, url_prefix="/admin/recipe")
+app.register_blueprint(admin_meals_bp, url_prefix="/admin/meals")
+
 
 
 app.secret_key = os.urandom(24)

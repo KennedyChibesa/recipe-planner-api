@@ -26,7 +26,7 @@ async function loadDetails() {
             };
         });
 
-        users = data.subscribers.map(function(subscriber) {
+    users = data.subscribers.map(function(subscriber) {
             return {
                 id: String(subscriber.id),
                 name: subscriber.name,

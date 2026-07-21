@@ -1,5 +1,5 @@
 {% extends "adminbase.html" %}
-{% block title %}  <title>Users & Subscriptions | Meal Planner Admin</title>  {% endblock %}
+{% block title %}Users & Subscriptions | Meal Planner Admin</title>  {% endblock %}
 {% block extracss %}<link rel="stylesheet"  href="{{ url_for('static', filename='css/manage_user_subscription.css') }}">{% endblock %}
 {% block body %}
 
@@ -92,6 +92,8 @@
                         deactivate_subscription:
                             "{{ url_for('adminsubscription.deactivate_subscription', user_id=0) }}",
                         activate_subscription:
+                            "{{ url_for('adminsubscription.activate_subscription', user_id=0) }}",
+                        deletemeal: 
                             "{{ url_for('adminsubscription.activate_subscription', user_id=0) }}"
             };</script>
 {% endblock %}

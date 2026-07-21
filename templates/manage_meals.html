@@ -1,49 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Manage Meals — Meal Planning Admin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="meals.css"/>
-</head>
-<body>
-
-<input type="checkbox" id="drawer-toggle"/>
-<label for="drawer-toggle" class="drawer-overlay"></label>
-
-<nav class="drawer">
-  <div class="drawer-header">
-    <div class="drawer-brand"><div class="drawer-logo">
-        <img src="data:image/png;base64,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" alt="Logo" style="width:100%;height:100%;object-fit:contain;display:block;"/>
-      </div>Admin Panel</div>
-    <label for="drawer-toggle" class="drawer-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></label>
-  </div>
-  <div class="drawer-nav">
-    <a href="dashboard.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span> Dashboard</a>
-    <a href="meals.html" class="active"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"/><path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6L8 14m0 0 5.5 5.5"/><path d="m21 21-2.5-2.5"/><path d="M3.5 13.5 8 9l1.5 1.5L5 15"/></svg></span> Meals</a>
-    <a href="recipes.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span> Recipes</a>
-    <a href="mealplans.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span> Meal Plans</a>
-    <a href="users.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Users / Subscriptions</a>
-  </div>
-  <div class="drawer-footer">
-    <a href="login.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span> Logout</a>
-  </div>
-</nav>
-
-<header class="topbar">
-  <label for="drawer-toggle" class="topbar-menu-btn">
-    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
-    </svg>
-  </label>
-  <span class="topbar-title">Meal Planning Admin</span>
-  <div class="topbar-right">
-    <a class="topbar-viewsite" href="#">View Site</a>
-    <div class="topbar-avatar">A</div>
-  </div>
-</header>
+{% extends "adminbase.html" %}
+ {% block title %}Manage Meals — Meal Planning Admin{% endblock %}
+{% block extracss %} <link rel="stylesheet"  href="{{ url_for('static', filename='css/manage_meals.css') }}"> {% endblock %}
+{% block body %}
 
 <main class="page-content">
   <div class="page-header-row">
@@ -67,6 +25,7 @@
         </tr>
       </thead>
       <tbody id="meals-tbody"></tbody>
+
     </table>
   </div>
 </main>
@@ -90,12 +49,9 @@
       <div class="form-group">
         <label for="meal-dietary-type">Dietary Type</label>
         <select id="meal-dietary-type">
-          <option>High-Protein</option>
+          <option>HighProtein</option>
           <option>Vegetarian</option>
-          <option>Vegan</option>
           <option>Balanced</option>
-          <option>Keto</option>
-          <option>Low-Carb</option>
         </select>
       </div>
 
@@ -105,12 +61,6 @@
         <button type="button" class="btn btn-outline add-image-btn" id="add-image-button">Add Image</button>
         <span class="image-file-name" id="meal-image-name">No image selected</span>
       </div>
-
-      <div class="form-group">
-        <label for="meal-description">Description</label>
-        <textarea id="meal-description" placeholder="Brief description of the meal…"></textarea>
-      </div>
-
       <div class="modal-footer">
         <a href="#" class="btn btn-outline">Cancel</a>
         <button type="submit" class="btn btn-green" id="meal-submit-button">Add Meal</button>
@@ -133,8 +83,19 @@
     </div>
   </div>
 </div>
+  <script>  
+window.mealUrls = {
+        getallmeals:
+            "{{ url_for('adminmeals.get_all_meals') }}",
+        addmeal:
+          "{{ url_for('adminmeals.create_meal') }}",
+        editmeal:  
+            "{{ url_for('adminmeals.edit_meal', meal_id=0) }}",
+        deletemeal:
+             "{{ url_for('adminmeals.delete_meal', id=0 )}}"
+        
+    };</script>
+  {% endblock %}
 
-<script src="meal.js"></script>
+{% block extrajs %} <script src="{{ url_for('static', filename='js/manage_meal.js') }}"></script> {% endblock %}
 
-</body>
-</html>
