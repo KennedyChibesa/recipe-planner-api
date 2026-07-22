@@ -64,14 +64,14 @@ const confirmDeleteButton =
 
 async function loadData() {
   try{
-    const url = window.mealUrls.getallmeals;
+  const url = window.mealUrls.getallmeals;
 
   const response = await fetch (url);
 
   const data = await response.json();
 
   if (!response.ok || !data.success){
-    alert("failed to load meal dada");
+    alert("failed to load meal data from server.");
     return;
   }
   if (!Array.isArray(data.meals) ) {

@@ -79,11 +79,11 @@ def delete_meal(id):
 
         for meal_plan in deleted["meal_plans"]:
             result.append({
-                "name": meal_plan.Name
+                "name": meal_plan["name"]
             })
         return jsonify({
             "success": False,
-            "message": "Can not delete meal bacause it is part of a meal plan",
+            "message": "Can not delete meal because it is part of a meal plan",
             "meal_plans" : result
         }), 409
     

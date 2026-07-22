@@ -53,7 +53,7 @@
                     </li>
 
                     <li>
-                        <a href="#">
+                        <a href="{{ url_for('adminmealplan.meal_plan_page') }}">
                             <i class="fa-regular fa-calendar"></i>
                             Meal Plans
                         </a>
@@ -96,7 +96,10 @@
         {% block modals %}
         {% endblock %}
     </div>
-{% block extrajs %} <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script> {% endblock %}
+{% block extrajs %} 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="{{ url_for('static', filename='js/admin_alert.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script> {% endblock %}
 
 </body>
 </html>

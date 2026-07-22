@@ -11,6 +11,7 @@ from UI_Routes.user_route.user import user_bp
 from routes.AdmineRoutes.AdminIngredientRoutes import admin_ingredients_bp
 from routes.AdmineRoutes.AdminMealRoutes import admin_meals_bp
 from routes.AdmineRoutes.AdminSubscriptionRoutes import admin_subscription_bp
+from routes.AdmineRoutes.AdminMealPlanRoutes import admin_meal_plan_bp
 # Register models for SQLAlchemy
 from models.Ingredient import Ingredient
 from models.Meal import Meal
@@ -31,6 +32,8 @@ app.register_blueprint(admin_subscription_bp,url_prefix="/admin/subscription")
 app.register_blueprint(admin_ingredients_bp, url_prefix="/admin/ingrediantes" )
 app.register_blueprint(admin_recipe_bp, url_prefix="/admin/recipe")
 app.register_blueprint(admin_meals_bp, url_prefix="/admin/meals")
+app.register_blueprint(admin_meal_plan_bp , url_prefix = "/admin/mealplan")
+
 
 
 

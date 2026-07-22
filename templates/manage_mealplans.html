@@ -1,0 +1,143 @@
+{% extends "adminbase.html" %} {% block title %}Meal Plans Admin{% endblock %}
+{% block extracss %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/manage_mealplan.css') }}"
+/>
+{% endblock %} {% block body %}
+<div class="page-wrapper anim-fade">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Meal Plans</h1>
+      <p class="page-subtitle">
+        Create and manage weekly meal plans for your subscribers.
+      </p>
+    </div>
+    <button type="button" class="btn btn-primary" id="create_plan_btn">
+      Create Plan
+    </button>
+  </div>
+  <div class="table-card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Plan Name</th>
+            <th>Description</th>
+            <th>Duration</th>
+            <th style="text-align: right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="plans_tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CREATE / EDIT MEAL PLAN MODAL -->
+
+<div class="modal-overlay" id="plan_modal">
+  <div class="modal-box modal-wide anim-slide">
+    <div class="modal-header">
+      <div>
+        <h3 id="modal_title">Create New Meal Plan</h3>
+
+        <p id="modal_description">
+          Enter the plan details and assign one meal to each day.
+        </p>
+      </div>
+
+      <button type="button" class="modal-close-btn" id="close_plan_modal">
+        ✕
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Used for editing -->
+      <input type="hidden" id="plan_id" />
+
+      <div class="form-group">
+        <label class="label"> Plan Name </label>
+
+        <input
+          class="input"
+          id="plan_name"
+          type="text"
+          placeholder="e.g Balanced Wellness Plan"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="label"> Description </label>
+
+        <textarea
+          class="input"
+          id="plan_description"
+          rows="2"
+          placeholder="Describe this meal plan"
+        >
+        </textarea>
+      </div>
+
+      <hr class="divider" />
+
+      <p class="section-title">Weekly Schedule</p>
+
+      <div class="schedule-list" id="plan_schedule"></div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost" id="cancel_plan">
+        Cancel
+      </button>
+
+      <button type="button" class="btn btn-primary" id="save_plan">
+        Create Plan
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+
+<div class="modal-overlay" id="delete_modal">
+  <div class="modal-box anim-slide" style="max-width: 360px">
+    <div class="delete-modal-body">
+      <div class="delete-icon-circle">🗑</div>
+
+      <h3>Delete this plan?</h3>
+
+      <p>This action cannot be undone.</p>
+    </div>
+
+    <input id="delete_plan_id" type="hidden" />
+
+    <div class="modal-footer center">
+      <button type="button" class="btn btn-ghost" id="cancel_delete_plan">
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-confirm-delete"
+        id="confirm_delete_plan"
+      >
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+  window.mealplanUrls = {
+    getallmealplanwithschedules:
+      "{{ url_for('adminmealplan.get_all_meal_plan_with_schedule') }}",
+    addmealplan: "{{ url_for('adminmealplan.add_meal_plan') }}",
+    editmealplan:
+      "{{ url_for('adminmealplan.edit_meal_plan', meal_plan_id=0) }}",
+    deletemealplan:
+      "{{ url_for('adminmealplan.delete_meal_plan', meal_plan_id=0 )}}",
+  };
+</script>
+{% endblock %} {% block extrajs %}
+<script src="{{ url_for('static', filename='js/manage_mealplan.js') }}"></script>
+{% endblock %}

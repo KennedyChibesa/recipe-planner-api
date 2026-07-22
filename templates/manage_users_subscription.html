@@ -2,12 +2,8 @@
 {% block title %}Users & Subscriptions | Meal Planner Admin</title>  {% endblock %}
 {% block extracss %}<link rel="stylesheet"  href="{{ url_for('static', filename='css/manage_user_subscription.css') }}">{% endblock %}
 {% block body %}
-
- <!-- ── Main area ── -->
-            
-
-                <!-- Page heading -->
-                    <div class="admin-page-header">
+<div class="page" >
+    <div class="admin-page-header">
                         <h2>Users / Subscriptions</h2>
                         <p>Manage user subscriptions and account details</p>
                     </div>
@@ -84,18 +80,20 @@
                                 </div>
                             </div>
                         </div>
-                    {% endblock %}
-                <script>
-                window.subscriptionUrls = {
-                        get_all_subscribers_and_mealplans:
-                            "{{ url_for('adminsubscription.get_all_subscribers_and_mealplans') }}",
-                        deactivate_subscription:
-                            "{{ url_for('adminsubscription.deactivate_subscription', user_id=0) }}",
-                        activate_subscription:
-                            "{{ url_for('adminsubscription.activate_subscription', user_id=0) }}",
-                        deletemeal: 
-                            "{{ url_for('adminsubscription.activate_subscription', user_id=0) }}"
-            };</script>
+                    
+ </div>
+ {% endblock %}
+ <script>
+  window.subscriptionUrls = {
+       get_all_subscribers_and_mealplans:
+             "{{ url_for('adminsubscription.get_all_subscribers_and_mealplans') }}",
+        deactivate_subscription:
+               "{{ url_for('adminsubscription.deactivate_subscription', user_id=0) }}",
+        activate_subscription:
+                "{{ url_for('adminsubscription.activate_subscription', user_id=0) }}",
+        deletemeal: 
+                "{{ url_for('adminsubscription.activate_subscription', user_id=0) }}"
+};</script>
 {% endblock %}
 {% block extrajs %}<script src="{{ url_for('static', filename='js/manage_users_subscription.js') }}"></script> {% endblock %}
 

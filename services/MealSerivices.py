@@ -149,7 +149,7 @@ class MealServices:
 
     @staticmethod
     def delete_meal(meal_id):
-        from services.MealPlanServices import MealPlanServices
+        from services.PlanMealServices import PlanMealServices
 
         meal = MealServices.get_meal_by_id(meal_id)
 
@@ -158,7 +158,7 @@ class MealServices:
                 "status": "NOT_FOUND"
             }
 
-        meal_plans = MealPlanServices.get_meal_plan_by_id(meal_id)
+        meal_plans = PlanMealServices.get_meal_meal_plans(meal_id)
 
         if meal_plans:
             return {

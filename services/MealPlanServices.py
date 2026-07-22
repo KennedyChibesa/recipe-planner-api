@@ -3,7 +3,6 @@ from extensions import db
 from datetime import datetime
 
 class MealPlanServices:
-
     @staticmethod
     def get_total_plans():
         return len(MealPlanServices.get_meal_plan)
@@ -87,44 +86,29 @@ class MealPlanServices:
         db.session.commit()
         return mealplan
     
-
     @staticmethod
-    def edit_meal_plan(meal_plan_id,name , description, weekly_schedule ):
+    def edit_meal_plan(meal_plan_id, name, description, weekly_schedule):
         from services.PlanMealServices import PlanMealServices
-
         meal_plan = MealPlanServices.get_meal_plan_by_id(meal_plan_id)
-
         if meal_plan is None:
-            return {"status" : "MEAL_NOT_FOUND"}
-        
-        meal_plan.Name = name 
+            return {"status": "MEAL_PLAN_NOT_FOUND"}
+        schedule_saved = PlanMealServices.save_full_week( meal_plan.Id,weekly_schedule)
+        if schedule_saved["status"] != "SCHEDULE_SAVED":
+            return schedule_saved
+        meal_plan.Name = name
         meal_plan.Description = description
-
-        schedule_saved = PlanMealServices.save_full_week(meal_plan.Id,weekly_schedule)
-
-        if schedule_saved["status"] == "MEAL_PLAN_NOT_FOUND":
-            return {"status" : "MEAL_PLAN_NOT_FOUND"}
-        
-        if schedule_saved["status"] == "MISSING_FIELD_OR_MEAL_FOUND":
-            return {"status" : "MISSING_FIELD_OR_MEAL_FOUND"}
-        
-        if schedule_saved["status"] == "SCHEDULE_SAVED":
-            return {"status" : "SCHEDULE_SAVED"}
-
-
         db.session.commit()
-        return True
+        return {"status": "SCHEDULE_SAVED"}
     
     @staticmethod
     def delete_meal_plan(meal_plan_id):
         meal_plan = MealPlanServices.get_meal_plan_by_id(meal_plan_id)
 
         if meal_plan is None:
-            return "NOT_FOUND"
+            return {"status": "NOT_FOUND"}
 
         if meal_plan.subscriptions:
-            return "HAS_SUBSCRIBERS"
-                
+            return {"status": "HAS_SUBSCRIBERS"}                
         db.session.delete(meal_plan)
         db.session.commit()
-        return True
+        return {"status": "Meal_Plan_Deletes"} 
