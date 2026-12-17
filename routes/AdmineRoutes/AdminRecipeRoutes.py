@@ -5,6 +5,7 @@ from routes.AuthRoute import login_required
 
 admin_recipe_bp = Blueprint("adminrecipe",__name__)
 @admin_recipe_bp.route("/manage", methods=["GET"])
+@login_required
 def manage_recipes():
     from services.MealSerivices import MealServices
 
@@ -24,7 +25,7 @@ def manage_recipes():
 
 
 @admin_recipe_bp.route("/<int:meal_id>/addrecipe" , methods=["POST"])
-# @login_required
+@login_required
 def add_recipe (meal_id):
     recipe_details = request.form
 
@@ -58,6 +59,7 @@ def add_recipe (meal_id):
         
 
 @admin_recipe_bp.route("/<int:step_id>/editrecipe" , methods=["POST"])
+@login_required
 # @login_required
 def edit_recipe(step_id):
     recipe = RecipeServices.get_step_by_id(step_id)
@@ -100,6 +102,7 @@ def edit_recipe(step_id):
             }), 200
     
 @admin_recipe_bp.route("/<int:meal_id>/getmealrecipe",methods = ["GET"])
+@login_required
 def meal_recipe(meal_id):
     recipes = RecipeServices.get_all_steps(meal_id)
 
@@ -117,7 +120,7 @@ def meal_recipe(meal_id):
     return jsonify([{"message " : "No recipe found"}])
 
 @admin_recipe_bp.route("/<int:recipe_id>/deleterecipe",methods = ["DELETE"])
-# @login_required
+@login_required
 def delelte_recipe(recipe_id):
     is_deleted = RecipeServices.delete_step(recipe_id)
 
@@ -133,6 +136,7 @@ def delelte_recipe(recipe_id):
             }), 200
 
 @admin_recipe_bp.route("/getallmealsrecipes", methods = ["GET"])
+@login_required
 def get_all_recipes():
     from services.MealSerivices import MealServices
 

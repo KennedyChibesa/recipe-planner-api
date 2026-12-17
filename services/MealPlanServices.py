@@ -89,16 +89,26 @@ class MealPlanServices:
     @staticmethod
     def edit_meal_plan(meal_plan_id, name, description, weekly_schedule):
         from services.PlanMealServices import PlanMealServices
+
         meal_plan = MealPlanServices.get_meal_plan_by_id(meal_plan_id)
+
         if meal_plan is None:
             return {"status": "MEAL_PLAN_NOT_FOUND"}
-        schedule_saved = PlanMealServices.save_full_week( meal_plan.Id,weekly_schedule)
-        if schedule_saved["status"] != "SCHEDULE_SAVED":
+
+        schedule_saved = PlanMealServices.save_full_week(
+            meal_plan.Id,
+            weekly_schedule
+        )
+
+        if schedule_saved["status"] != "MEAL_PLAN_UPDATED":
             return schedule_saved
+
         meal_plan.Name = name
         meal_plan.Description = description
+
         db.session.commit()
-        return {"status": "SCHEDULE_SAVED"}
+
+        return {"status": "MEAL_PLAN_UPDATED"}
     
     @staticmethod
     def delete_meal_plan(meal_plan_id):

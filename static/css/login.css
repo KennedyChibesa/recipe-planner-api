@@ -1,18 +1,4 @@
-body{
-    font-family: 'Inter', sans-serif;
-}
-body .material-symbols-outlined {
-    color: white;
-    margin-top: 50px;
-    background-color:  rgb(16, 185, 129);
-    border-radius: 8px;
-    font-size: 45px;
-    
-    font-variation-settings:
-    'FILL' 0,
-    'wght' 400,
-    'GRAD' 0,
-}
+
 .admin-container{
     display: flex;
     justify-content: center;

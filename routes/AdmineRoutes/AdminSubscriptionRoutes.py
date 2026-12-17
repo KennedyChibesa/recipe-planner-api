@@ -6,15 +6,18 @@ from routes.AuthRoute import login_required
 admin_subscription_bp = Blueprint("adminsubscription",__name__)
 
 @admin_subscription_bp.route("/manage-users-subscriptions")
+@login_required
 def manage_users_subscriptions():
     return render_template("manage_users_subscription.html")
 
 @admin_subscription_bp.route("/dashboard")
+@login_required
 def dashboard():
     return render_template("Dashboard.html")
 
 
 @admin_subscription_bp.route("/recent" , methods=["GET"])
+@login_required
 def recent_activity():
     from services.MealSerivices import MealServices
     subscribers = SubscriptionServices.view_all_subscribers()
@@ -64,6 +67,7 @@ def recent_activity():
         "totalUsers": total_users
     }), 200
 @admin_subscription_bp.route("/<int:user_id>/deactivateaccount", methods = ['POST'])
+@login_required
 def deactivate_subscription(user_id):
        is_deactivated = SubscriptionServices.deactivate_account(user_id)
 
@@ -79,6 +83,7 @@ def deactivate_subscription(user_id):
             }), 200
 
 @admin_subscription_bp.route("/<int:user_id>/activateaccount", methods = ['POST'])
+@login_required
 def activate_subscription(user_id):
        is_activated = SubscriptionServices.activate_account(user_id)
 
@@ -94,7 +99,7 @@ def activate_subscription(user_id):
             }), 200
        
 @admin_subscription_bp.route("/getallsubscribers", methods=["GET"])
-# @login_required
+@login_required
 def get_all_subscribers_and_mealplans():
     meal_plans = MealPlanServices.get_all_meal_plans()
     subscribers = SubscriptionServices.view_all_subscribers()

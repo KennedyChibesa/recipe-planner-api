@@ -281,11 +281,20 @@ async function savePlan() {
 
   var schedule = getSchedule(planSchedule);
 
+
+
+   if (!description || !name || Object.keys(schedule).length === 0) {
+    alert("Please complete all fields.");
+    return;
+  }
+
   var formData = new FormData();
 
   formData.append("Name", name);
 
   formData.append("Description", description);
+
+
 
   var index = 0;
 

@@ -1,76 +1,56 @@
-{% extends "base.html" %}
-
-{% block title %}
-Meal Plan Details | Meal Planner & Recipe Book
-{% endblock %}
-
-{% block extracss %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/meal-plan-details.css') }}">
-{% endblock %}
-
-{% block body %}
+{% extends "base.html" %} {% block title %} Meal Plan Details | Meal Planner &
+Recipe Book {% endblock %} {% block extracss %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/meal-plan-details.css') }}"
+/>
+{% endblock %} {% block body %}
 
 <div class="mpd-wrapper">
+  <a href="{{ url_for('mealPlan.get_all_meal_plan') }}" class="mpd-back-link">
+    <i class="fa-solid fa-arrow-left"></i>
+    Back to Meal Plans
+  </a>
 
-    <a href="{{ url_for('mealPlan.get_all_meal_plan') }}" class="mpd-back-link">
-        <i class="fa-solid fa-arrow-left"></i>
-        Back to Meal Plans
-    </a>
+  <!-- Plan header card -->
+  <div class="mpd-plan-card">
+    <h1>{{ plan.meal_plan.name }}</h1>
+    <p>{{ plan.meal_plan.description }}</p>
+  </div>
 
-    <!-- Plan header card -->
-    <div class="mpd-plan-card">
+  <!-- Weekly schedule -->
+  <h2 class="mpd-schedule-title">Weekly Schedule</h2>
 
-        <h1>{{ plan.meal_plan.name }}</h1>
-        <p>{{ plan.meal_plan.description }}</p>
-
-        <div class="mpd-action-buttons">
-            <button class="mpd-btn mpd-btn-emerald">
-                <i class="fa-solid fa-cart-shopping"></i>
-                Generate Shopping List
-            </button>
-
-            <button class="mpd-btn mpd-btn-orange">
-                <i class="fa-regular fa-credit-card"></i>
-                Subscribe to This Plan
-            </button>
-        </div>
-
-    </div>
-
-    <!-- Weekly schedule -->
-    <h2 class="mpd-schedule-title">Weekly Schedule</h2>
-
-    <div id="mpd-schedule-list">
-
+  <div id="mpd-schedule-list">
     {% for p in plan.schedule %}
     <div class="mpd-day-card">
+      <div>
+        <p class="mpd-day-label">{{ p.day }}</p>
 
-        <div>
-            <p class="mpd-day-label">{{ p.day }}</p>
+        <h3 class="mpd-recipe-name">{{ p.meal_name }}</h3>
 
-            <h3 class="mpd-recipe-name">{{ p.meal_name }}</h3>
+        <span class="mpd-dietary-badge"> {{ p.meal_dietarytype }} </span>
+      </div>
 
-            <span class="mpd-dietary-badge">
-                {{ p.meal_dietarytype }}
-            </span>
-        </div>
+      <div>
+        <img
+          class="mpd-recipe-image"
+          src="{{p.image_url }}"
+          alt="{{ p.meal_name }}"
+        />
+      </div>
 
-        <div>
-            <img class="mpd-recipe-image"
-                src="{{p.image_url }}"
-                alt="{{ p.meal_name }}">
-        </div>
-
-        <div>
-            <a href="{{ url_for('meals.meal_details', meal_id=p.meal_id)  }}"
-               class="mpd-view-recipe-btn">
-                View Recipe
-            </a>
-        </div>
-
+      <div>
+        <a
+          href="{{ url_for('meals.meal_details', meal_id=p.meal_id)  }}"
+          class="mpd-view-recipe-btn"
+        >
+          View Recipe
+        </a>
+      </div>
     </div>
     {% endfor %}
+  </div>
 
+  {% endblock %}
 </div>
-
-{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %} {% block title %} Meal Planner & Recipe Book {%
+endblock %} {% block extracss %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/login.css') }}"
+/>
+{% endblock %} {% block body %}
+<div class="admin-box" id="ad-box1">
+  <div class="logo">
+    <span class="material-symbols-outlined">local_dining</span>
+  </div>
+</div>
+
+<h2 id="ad-h2">Admin Login</h2>
+<p id="ad-p">Meal Planning & Recipe Service</p>
+
+<div class="admin-container">
+  <div class="adm-container">
+    <form
+      class="admin-login"
+      method="POST"
+      action="{{ url_for('auth.login') }}"
+    >
+      <div class="form-group">
+        <label for="email">Username</label> <br />
+        <input
+          type="username"
+          name="Username"
+          id="email"
+          placeholder="username"
+          required
+        />
+        <br />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label> <br />
+        <input
+          type="password"
+          id="password"
+          name="Password"
+          placeholder="Enter your password"
+          minlength="3"
+          maxlength="15"
+          required
+        />
+        <br />
+      </div>
+
+      <div class="submit-button">
+        <button id="submit" type="submit">Login</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

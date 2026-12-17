@@ -10,16 +10,11 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 admin_meals_bp = Blueprint("adminmeals", __name__)
 
 @admin_meals_bp.route("/meals")
+@login_required
 def meals_page():
     return render_template("manage_meals.html")
-
-@admin_meals_bp.route("/gettotalmeals")
-def get_total_meals():
-    total_meals = MealServices.total_meals()
-    return jsonify({"total":total_meals})
-
-
 @admin_meals_bp.route("/getallmeals",methods=["GET"])
+@login_required
 def get_all_meals():
     meals = MealServices.get_all_meals()
 
@@ -45,25 +40,8 @@ def get_all_meals():
             "meals" : result
             }), 200
            
-@admin_meals_bp.route("/<int:dietary_type>/filterbydietarytype",methods = ["GET"])
-def filter_by_dietary_type(dietary_type):
-    meals = MealServices.filter_by_dietary_type(dietary_type)    
-    return render_template("recipepublic.html",meals = meals, meal_count = len(meals))
-
-
-@admin_meals_bp.route("/getmealswithingrediante", methods=["GET"])
-def get_meals_with_ingrediantes_and_steps():
-
-    meals= MealServices.get_all_meals()
-    return jsonify([
-        {
-            "id": m.MealId,
-            "name": m.Name,
-            "dietaryType": MealServices.dietary_type(m.DietaryType)
-        }
-        for m in meals
-    ])
 @admin_meals_bp.route("/<int:id>/deletemeal", methods=["DELETE"])
+@login_required
 def delete_meal(id):
     deleted = MealServices.delete_meal(id)
     
@@ -94,6 +72,7 @@ def delete_meal(id):
 
 
 @admin_meals_bp.route("/<int:meal_id>/editmeal", methods=["POST"])
+@login_required
 def edit_meal(meal_id):
     name = request.form.get("MealName")
     dietary_type = request.form.get("DietaryType")
@@ -163,6 +142,7 @@ def edit_meal(meal_id):
     }), 200
 
 @admin_meals_bp.route("/createmeal", methods=['POST'])
+@login_required
 def create_meal():
 
     meal_details = request.form

@@ -12,6 +12,7 @@ def meal_plan_page():
     return render_template("manage_mealplans.html")
 
 @admin_meal_plan_bp.route("/getallmealplanwithschedules" , methods=["GET"])
+@login_required
 def get_all_meal_plan_with_schedule():
     from services.MealSerivices import MealServices
     plans = MealPlanServices.get_all_meal_plans_with_schedule()
@@ -54,6 +55,7 @@ def get_all_meal_plan_with_schedule():
                 }), 200
 
 @admin_meal_plan_bp.route("/getallmealplan",methods =["Get"])
+@login_required
 def get_all_meal_plan():
     meal_plans = MealPlanServices.get_all_meal_plans()
     if not meal_plans:
@@ -78,7 +80,7 @@ def get_all_meal_plan():
             }), 200
 
 @admin_meal_plan_bp.route("/addmealplan", methods=["POST"])
-# @login_required
+@login_required
 def add_meal_plan():
     name = request.form.get("Name")
     description = request.form.get("Description")
@@ -108,6 +110,11 @@ def add_meal_plan():
             "success": False,
             "message":  "Meal plan not found",
             }), 404
+    if saving_schedule["status"] == "MISSING_DAY":
+                return jsonify({
+                    "success": False,
+                    "message": "Some days are missing"
+                }), 400
     if saving_schedule["status"] == "MISSING_FIELD_OR_MEAL_FOUND":
             return jsonify({
             "success": False,
@@ -141,7 +148,7 @@ def add_meal_plan():
    
     
 @admin_meal_plan_bp.route("/<int:meal_plan_id>/deletemealplan", methods = ["DELETE"])
-# @login_required
+@login_required
 def delete_meal_plan(meal_plan_id):
     result = MealPlanServices.delete_meal_plan(meal_plan_id)
 
@@ -170,7 +177,7 @@ def delete_meal_plan(meal_plan_id):
 
 
 @admin_meal_plan_bp.route("/<int:meal_plan_id>/editmealplan" , methods = ["POST"])
-# @login_required
+@login_required
 def edit_meal_plan(meal_plan_id):
         name = request.form.get("Name")
         description = request.form.get("Description")

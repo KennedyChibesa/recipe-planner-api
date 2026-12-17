@@ -1,250 +1,253 @@
 /* Subscription Page */
-.sub-container{
-    display: flex;
-    justify-content: center;
-    background: white;
+.sub-container {
+  display: flex;
+  justify-content: center;
+  background: white;
 }
-.subscribe-container{
-    border: 1px solid rgb(229, 231, 235);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-    padding: 20px;
-    margin-top: 25px;
-    box-sizing:border-box;
-    border-radius: 10px;
-    width: 500px;
-    height: 550px;
+.subscribe-container {
+  border: 1px solid rgb(229, 231, 235);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  margin-top: 25px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  width: 500px;
+  height: 550px;
 }
-.sub-box{
-    margin-top: 30px;
-    margin-bottom: 0;
+#a {
+  text-decoration: none;
 }
-.subscription-icon{
-    margin: auto;
-    display: flex;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background-color: rgba(228, 110, 14, 0.297);;
-    align-items: center;
-    justify-content: center;
+.sub-box {
+  margin-top: 30px;
+  margin-bottom: 0;
 }
-#sub-h2{
-    font-size: 30px;
-    margin-top: 15px;
-    margin-bottom: 12px;
+.subscription-icon {
+  margin: auto;
+  display: flex;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: rgba(228, 110, 14, 0.297);
+  align-items: center;
+  justify-content: center;
 }
-#sub-p{
-    margin-top: 5px;
+#sub-h2 {
+  font-size: 30px;
+  margin-top: 15px;
+  margin-bottom: 12px;
 }
-.subscription{
-    margin: 10px;
+#sub-p {
+  margin-top: 5px;
 }
-.form-group{
-    margin-bottom: 25px;
-    font-size: 14px;
-    font-weight: bold;
+.subscription {
+  margin: 10px;
 }
-.form-group p{
-    text-align: justify;
-    font-size: 12px;
-    margin-left: 0;
+.form-group {
+  margin-bottom: 25px;
+  font-size: 14px;
+  font-weight: bold;
 }
-.fa-regular.fa-circle-check.fa-lg{
-    font-size: 12px;
-    color: rgba(16, 185, 129);
+.form-group p {
+  text-align: justify;
+  font-size: 12px;
+  margin-left: 0;
 }
-.subscribe-container ul{
-    list-style: none;
-    padding-left:0;
-    margin-top: 0;
+.fa-regular.fa-circle-check.fa-lg {
+  font-size: 12px;
+  color: rgba(16, 185, 129);
 }
-.subscribe-container li{
-    margin: 0;
-    text-align: left;
-    font-size: 12px;
-    padding: 6px;
-    color: rgba(0, 0, 0, 0.61);
+.subscribe-container ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0;
 }
-.subscribe-container h4{
-    margin-bottom: 8px;
-    font-weight: 500;
-    font-size: 15px;
+.subscribe-container li {
+  margin: 0;
+  text-align: left;
+  font-size: 12px;
+  padding: 6px;
+  color: rgba(0, 0, 0, 0.61);
 }
-.subscribe-container hr{
-    border: none;
-    border-top: 1px solid  rgb(229, 231, 235);
-    margin-bottom: 24px;
+.subscribe-container h4 {
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 15px;
 }
-#fullName{
-    background-color: rgba(131, 138, 142, 0.085);
-    margin-top: 8px;
-    border-radius: 4px;
-    border: 0px grey;
-    width: 100%;
-    height: 28px;
-    text-indent: 10px;
+.subscribe-container hr {
+  border: none;
+  border-top: 1px solid rgb(229, 231, 235);
+  margin-bottom: 24px;
 }
-#phone{
-    background-color: rgba(131, 138, 142, 0.085);
-    margin-top: 8px;
-    border-radius: 4px;
-    border: 0px grey;
-    width: 100%;
-    height: 28px;
-    text-indent: 10px;
+#fullName {
+  background-color: rgba(131, 138, 142, 0.085);
+  margin-top: 8px;
+  border-radius: 4px;
+  border: 0px grey;
+  width: 100%;
+  height: 28px;
+  text-indent: 10px;
 }
-#plan{
-    background-color: rgba(131, 138, 142, 0.085);
-    color: rgb(131, 138, 142);
-    margin-top: 8px;
-    border-radius: 4px;
-    border: 0px grey;
-    width: 100%;
-    height: 30px;
-    font-size: 12px;
-    text-indent: 10px;
+#phone {
+  background-color: rgba(131, 138, 142, 0.085);
+  margin-top: 8px;
+  border-radius: 4px;
+  border: 0px grey;
+  width: 100%;
+  height: 28px;
+  text-indent: 10px;
 }
-#submit{
-    background-color: rgba(16, 185, 129, 0.816);
-    color: white;
-    width: 100%;
-    height: 35px;
-    margin-bottom: 25px;
-    border: 0px solid;
-    border-radius: 5px;
-    cursor: pointer;
+#plan {
+  background-color: rgba(131, 138, 142, 0.085);
+  color: rgb(131, 138, 142);
+  margin-top: 8px;
+  border-radius: 4px;
+  border: 0px grey;
+  width: 100%;
+  height: 30px;
+  font-size: 12px;
+  text-indent: 10px;
+}
+#submit {
+  background-color: rgba(16, 185, 129, 0.816);
+  color: white;
+  width: 100%;
+  height: 35px;
+  margin-bottom: 25px;
+  border: 0px solid;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
 /* ── Subscription Success Page Style ── */
 .success-icon {
-    margin: auto;
-    display: flex;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background-color: rgba(9, 239, 162, 0.172);
-    align-items: center;
-    justify-content: center;
+  margin: auto;
+  display: flex;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: rgba(9, 239, 162, 0.172);
+  align-items: center;
+  justify-content: center;
 }
 .success-icon i {
-    color: rgb(16, 185, 129);
+  color: rgb(16, 185, 129);
 }
 #sub-success-section .submit-button {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
 }
 
 #sub-success-section .submit-button button {
-    width: 100%;
-    height: 35px;
-    border: 1px solid rgb(16, 185, 129);
-    border-radius: 5px;
-    background-color: white;
-    color: rgb(16, 185, 129);
-    font-weight: 500;
-    cursor: pointer;
+  width: 100%;
+  height: 35px;
+  border: 1px solid rgb(16, 185, 129);
+  border-radius: 5px;
+  background-color: white;
+  color: rgb(16, 185, 129);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 #sub-success-section .submit-button button:hover {
-    background-color: rgba(9, 239, 162, 0.1);
+  background-color: rgba(9, 239, 162, 0.1);
 }
 
 #sub-another-btn {
-    background-color: rgb(16, 185, 129) !important;
-    color: white !important;
+  background-color: rgb(16, 185, 129) !important;
+  color: white !important;
 }
 
 #sub-another-btn:hover {
-    background-color: rgb(14, 159, 110) !important;
+  background-color: rgb(14, 159, 110) !important;
 }
 
 /* different screens styles */
-@media screen and (max-width:600px){
-    .header{
-        flex-direction: row;
-        padding: 10px 12px;
-    } 
-    .logo img{
-        width: 20px;
-        height: 20px;
-    }
-    .logo h2{
-        font-size: 16px;
-        font-weight: 350px;
-    }
-    .container1{
-        flex-direction: column;
-        padding: 20px;
-    }
-    .navbar img { 
-        width: 50px; 
-    }
-    .navbar img:hover{ 
-        width: 53px; 
-    }
-    .text{
-        width: 100%;
-        margin-top: 50px;
-        font-size: 15px;
-    }
-    .buttons{
+@media screen and (max-width: 600px) {
+  .header {
+    flex-direction: row;
+    padding: 10px 12px;
+  }
+  .logo img {
+    width: 20px;
+    height: 20px;
+  }
+  .logo h2 {
+    font-size: 16px;
+    font-weight: 350px;
+  }
+  .container1 {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .navbar img {
+    width: 50px;
+  }
+  .navbar img:hover {
+    width: 53px;
+  }
+  .text {
+    width: 100%;
+    margin-top: 50px;
+    font-size: 15px;
+  }
+  .buttons {
     margin-left: 10px;
-    }
-   #homeImg img{
+  }
+  #homeImg img {
     margin-top: 35px;
     width: 100%;
     height: auto;
-     
-   }
-   .navbar a{
+  }
+  .navbar a {
     font-size: 14px;
-   }
-    .navbar ul{
-        margin-left: 0px; 
-        gap:12px;
-    }
-    #words h1{
+  }
+  .navbar ul {
+    margin-left: 0px;
+    gap: 12px;
+  }
+  #words h1 {
     margin-left: 10px;
-    }
-    #words p{
-        text-align: left;
-        margin-left: 10px;
-    }
-    h2{
-        margin-left: 30px;
-        font-size: 20px;
-        font-weight: 350 Bold;
-    }
-    p{
-        margin-left: 45px;
-        font-size: 14px;
-    }
-    .container2{
-        margin: 20px;
-        padding: 10px;
-        flex-direction: column;
-        width: 90%;
-        margin-bottom: 10px;
-    }
-    .box{
-        width: 100%;
-        min-height: 50px;
-        padding: 2px;
-    }
-    .footer{
-        flex-direction: column;
-        width: 90%;
-    }
-    .copyright{
-        width: 90%;
-    }
-    .footer-navigation a{
+  }
+  #words p {
+    text-align: left;
+    margin-left: 10px;
+  }
+  h2 {
+    margin-left: 30px;
+    font-size: 20px;
+    font-weight: 350 Bold;
+  }
+  p {
+    margin-left: 45px;
+    font-size: 14px;
+  }
+  .container2 {
+    margin: 20px;
+    padding: 10px;
+    flex-direction: column;
+    width: 90%;
+    margin-bottom: 10px;
+  }
+  .box {
+    width: 100%;
+    min-height: 50px;
+    padding: 2px;
+  }
+  .footer {
+    flex-direction: column;
+    width: 90%;
+  }
+  .copyright {
+    width: 90%;
+  }
+  .footer-navigation a {
     margin-bottom: 0;
-    }
+  }
 
-    .sub-container{
-        width: 100%;
-    }
-  
+  .sub-container {
+    width: 100%;
+  }
 }
