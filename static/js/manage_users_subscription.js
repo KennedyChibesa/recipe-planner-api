@@ -124,10 +124,10 @@ function renderTable(filteredList) {
 
         row.innerHTML =
             '<td>' +
-                '<p class="users-td-name">' + user.name + '</p>' +
-                '<p class="users-td-phone">' + user.phone + '</p>' +
+                '<p class="users-td-name">' + escapeHtml(user.name) + '</p>' +
+                '<p class="users-td-phone">' + escapeHtml(user.phone) + '</p>' +
             '</td>' +
-            '<td>' + getPlanName(user.planId) + '</td>' +
+            '<td>' + escapeHtml(getPlanName(user.planId)) + '</td>' +
             '<td>' +
                 '<span class="status-badge ' + (isActive ? 'status-active' : 'status-inactive') + '">' +
                     user.status +
@@ -264,15 +264,15 @@ function openModal(user) {
     modalBody.innerHTML =
         '<div>' +
             '<p class="modal-field-label">Name</p>' +
-            '<p class="modal-field-value">' + user.name + '</p>' +
+            '<p class="modal-field-value">' + escapeHtml(user.name) + '</p>' +
         '</div>' +
         '<div>' +
             '<p class="modal-field-label">Phone</p>' +
-            '<p class="modal-field-value">' + user.phone + '</p>' +
+            '<p class="modal-field-value">' + escapeHtml(user.phone) + '</p>' +
         '</div>' +
         '<div>' +
             '<p class="modal-field-label">Current Plan</p>' +
-            '<p class="modal-field-value">' + getPlanName(user.planId) + '</p>' +
+            '<p class="modal-field-value">' + escapeHtml(getPlanName(user.planId)) + '</p>' +
         '</div>' +
         '<div>' +
             '<p class="modal-field-label">Status</p>' +

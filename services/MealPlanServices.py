@@ -4,9 +4,6 @@ from datetime import datetime
 
 class MealPlanServices:
     @staticmethod
-    def get_total_plans():
-        return len(MealPlanServices.get_meal_plan)
-    @staticmethod
     def get_meal_plan_by_id(meal_plan_id):
         return Mealplan.query.get(meal_plan_id)
     

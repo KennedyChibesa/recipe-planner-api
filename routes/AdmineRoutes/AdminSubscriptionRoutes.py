@@ -1,4 +1,4 @@
-from flask import Blueprint,jsonify,request,render_template,redirect
+from flask import Blueprint,jsonify,render_template
 from services.SubscriptionServices import SubscriptionServices
 from services.MealPlanServices import MealPlanServices
 from routes.AuthRoute import login_required
@@ -24,18 +24,6 @@ def recent_activity():
     meal_plans = MealPlanServices.get_all_meal_plans()
     total_meals = len(MealServices.get_all_meals())
     total_users = len(subscribers)
-
-    if not subscribers:
-        return jsonify({
-            "success": False,
-            "message": "No subscribers found"
-        }), 404
-
-    if not meal_plans:
-        return jsonify({
-            "success": False,
-            "message": "No meal plans found"
-        }), 404
 
     plan_result = []
     recent_activity_result = []
@@ -104,18 +92,6 @@ def get_all_subscribers_and_mealplans():
     meal_plans = MealPlanServices.get_all_meal_plans()
     subscribers = SubscriptionServices.view_all_subscribers()
 
-    if not subscribers:
-        return jsonify({
-            "success": False,
-            "message": "No subscribers found"
-        }), 404
-
-    if not meal_plans:
-        return jsonify({
-            "success": False,
-            "message": "No meal plans found"
-        }), 404
-
     plan_result = []
 
     for plan in meal_plans:
@@ -133,7 +109,7 @@ def get_all_subscribers_and_mealplans():
 
 
 @admin_subscription_bp.route("/<int:id>/deletesubscription",methods = ['POST'])
-# @login_required
+@login_required
 def delete_subscription(id):
      deleted = SubscriptionServices.delete_subscription(id)
 

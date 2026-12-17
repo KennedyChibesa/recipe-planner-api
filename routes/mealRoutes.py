@@ -1,11 +1,5 @@
-from flask import Blueprint, jsonify,render_template,request,redirect
+from flask import Blueprint, abort,jsonify,render_template
 from services.MealSerivices import MealServices
-from routes.AuthRoute import login_required
-from werkzeug.utils import secure_filename
-import os
-
-UPLOAD_FOLDER = "static/images/meals"
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 meals_bp = Blueprint("meals", __name__)
 
@@ -21,31 +15,19 @@ def get_total_meals():
 def get_all_meals():
     meals = MealServices.get_all_meals()
 
-    if meals :
-       return render_template("recipepublic.html",meals = meals , meal_count =  len(meals))
-        
-    
-    return render_template("home.html")
+    return render_template("recipepublic.html",meals = meals , meal_count =  len(meals))
 
-@meals_bp.route("/<int:meal_id>/mealdetails", methods = {"GET"})
+@meals_bp.route("/<int:meal_id>/mealdetails", methods = ["GET"])
 def meal_details (meal_id):
     meal_details = MealServices.meal_details(meal_id)
 
     if meal_details is None:
-        return {"message":"Meal not found"}
+        abort(404)
 
-    if meal_details:
-        return render_template ("recipedetails.html" , meal_details=meal_details)
+    return render_template("recipedetails.html" , meal_details=meal_details)
     
 
 @meals_bp.route("/<int:dietary_type>/filterbydietarytype",methods = ["GET"])
 def filter_by_dietary_type(dietary_type):
     meals = MealServices.filter_by_dietary_type(dietary_type)    
     return render_template("recipepublic.html",meals = meals, meal_count = len(meals))
-
-
-
-    
-
-    
-    

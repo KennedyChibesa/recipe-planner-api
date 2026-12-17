@@ -1,7 +1,5 @@
 from services.MealPlanServices import MealPlanServices
-from services.PlanMealServices import PlanMealServices
-from flask import render_template,redirect, Blueprint,request,jsonify
-from routes.AuthRoute import login_required
+from flask import render_template, Blueprint,abort,jsonify
 
 meal_plan_bp = Blueprint("mealPlan" , __name__)
 
@@ -27,16 +25,16 @@ def get_all_meal_plan_with_schedule():
         for plan in plans
     ])
 
-@meal_plan_bp.route("/getallmealplan",methods =["Get"])
+@meal_plan_bp.route("/getallmealplan",methods =["GET"])
 def get_all_meal_plan():
     meal_plans = MealPlanServices.get_all_meal_plans()
-    if not meal_plans:
-        return jsonify({"message" : "list empty"})
-
     return  render_template("Meal Plans.html",meal_plans = meal_plans)
 
 @meal_plan_bp.route("/<int:meal_plan_id>/getmealplanbyidwithschedule" , methods=["GET"])
 def get_meal_plan_by_id_withschedule(meal_plan_id):
     meal_plan = MealPlanServices.get_meal_plan_with_schedule(meal_plan_id)
+
+    if meal_plan is None:
+        abort(404)
 
     return render_template("Meal Plan Details.html",plan = meal_plan)

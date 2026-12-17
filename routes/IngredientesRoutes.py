@@ -1,6 +1,5 @@
-from flask import Blueprint,jsonify,render_template,request,redirect
+from flask import Blueprint
 from services.IngredientServices import IngredientServices
-from routes.AuthRoute import login_required
 
 ingredients_bp = Blueprint("ingrediates",__name__)
 
@@ -20,5 +19,5 @@ def get_meal_ingredients(meal_id):
         for ingrediant in ingredients
         ])
     
-    return {"message":"No ingreadiates found"}
+    return {"message":"No ingredients found"}
 

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}
-Meal Plan Details | Meal Planner & Recipe Book
+Recipes | Meal Planner & Recipe Book
 {% endblock %}
 {% block extracss %} 
 <link rel="stylesheet" href="{{ url_for('static', filename='css/recipe_public.css') }}">
@@ -17,7 +17,7 @@ Meal Plan Details | Meal Planner & Recipe Book
   <div class="filter-card">
     <div class="search-row">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="text" placeholder="Search recipes..."/>
+      <input type="text" id="recipe-search" placeholder="Search recipes..." aria-label="Search recipes"/>
     </div>
     <span class="filter-label">Filter by type:</span>
       <div class="filter-pills">
@@ -28,7 +28,7 @@ Meal Plan Details | Meal Planner & Recipe Book
       </div>
   </div>
 
-  <p class="recipes-count">Showing {{meal_count}} recipes</p>
+  <p class="recipes-count" id="recipes-count">Showing {{meal_count}} recipes</p>
 
   <div class="recipes-grid">
      {% for meal in meals %}
@@ -47,7 +47,5 @@ Meal Plan Details | Meal Planner & Recipe Book
   </div>
 </div>
 
-
+<script src="{{ url_for('static', filename='js/recipe_search.js') }}"></script>
 {% endblock %}
-
-

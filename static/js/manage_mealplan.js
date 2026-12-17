@@ -50,8 +50,6 @@ async function loadMealPlans() {
     };
   });
 
-  console.log(mealPlans);
-  console.log(meals);
 }
 
 function convertSchedule(scheduleArray) {
@@ -123,7 +121,7 @@ function buildSchedule(container, schedule = {}) {
         '" ' +
         selected +
         ">" +
-        meal.name +
+        escapeHtml(meal.name) +
         " (" +
         meal.dietaryType +
         ")" +
@@ -187,10 +185,10 @@ function renderMealPlans() {
 
     row.innerHTML =
       "<td>" +
-      plan.name +
+      escapeHtml(plan.name) +
       "</td>" +
       "<td>" +
-      plan.description +
+      escapeHtml(plan.description) +
       "</td>" +
       "<td>" +
       '<span class="badge badge-blue">' +
@@ -419,7 +417,7 @@ async function deletePlan() {
     return;
   }
   try{
-    const url = window.mealplanUrls.deletemealplan.replace("0", meal_plan_id = planId);
+    const url = window.mealplanUrls.deletemealplan.replace("0", planId);
 
     const response = await fetch(url, {
       method: "DELETE",

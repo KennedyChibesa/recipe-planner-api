@@ -1,5 +1,5 @@
 // ===============================
-// DUMMY MEAL DATA
+// MEAL DATA
 // ===============================
 
 var meals = [];
@@ -88,25 +88,11 @@ async function loadData() {
       }
     })
     renderMeals();
-    console.log(meals);
   }catch(error){
         console.error('Error loading meal data:', error);
         alert('Something went wrong while loading the data.');
     }
 }
-
-function createMealId() {
-  if (meals.length === 0) {
-    return "1";
-  }
-
-  const largestId = meals.reduce((largest, meal) => {
-    return Math.max(largest, Number(meal.id));
-  }, 0);
-
-  return String(largestId + 1);
-}
-
 
 function getBadgeClass(dietaryType) {
   const badgeClasses = {
@@ -165,7 +151,7 @@ function renderMeals() {
 
     row.innerHTML =
       '<td>' +
-        meal.name +
+        escapeHtml(meal.name) +
       '</td>' +
 
       '<td>' +
@@ -281,8 +267,6 @@ async function saveMeal(event) {
   }
 
   const formData = new FormData();
-
-  console.log(dietaryType);
 
   formData.append("MealName", name);
   formData.append("DietaryType", dietaryType);

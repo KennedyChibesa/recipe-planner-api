@@ -18,21 +18,14 @@ async function loadRecipes() {
         return;
     }
 
-    if (!Array.isArray(data) || data.length === 0) {
+    if (!data.success || !Array.isArray(data.recipes)) {
         alert("Invalid response from server.");
-        return;
-    }
-
-    const result = data[0];
-
-    if (!result.recipes) {
-        alert(result.message);
         return;
     }
 
     recipes = {};
 
-    result.recipes.forEach(recipe => {
+    data.recipes.forEach(recipe => {
         recipes[recipe.meal_id] = {
             meal_id: recipe.meal_id,
             ingredients: recipe.ingredients,
@@ -40,7 +33,6 @@ async function loadRecipes() {
         };
     });
 
-    console.log(recipes);
 }
  
 function getSelectedMealId() {
@@ -255,6 +247,7 @@ async function saveIngredient(event) {
             currentIngredients.push(data.ingredient);
         }
 
+        updateCurrentRecipe();
         renderIngredients();
         closeIngredientModal();
 
@@ -367,7 +360,8 @@ async function saveStep(event) {
         url = `/admin/recipe/${stepId}/editrecipe`;
 
     } else {
-        const stepNo = currentSteps.length + 1;
+        // one after the highest number, so deleting a step never causes a repeat
+        const stepNo = Math.max(0, ...currentSteps.map(step => step.step_no)) + 1;
 
         formData.append("StepNumber", stepNo);
 

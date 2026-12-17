@@ -1,4 +1,4 @@
-{% extends "base.html" %} {% block title %} Meal Plan Details | Meal Planner &
+{% extends "base.html" %} {% block title %} Recipe | Meal Planner &
 Recipe Book {% endblock %} {% block extracss %}
 <link
   rel="stylesheet"
@@ -24,7 +24,7 @@ Recipe Book {% endblock %} {% block extracss %}
     >
   </div>
   <div class="detail-img-wrap">
-    <img src="{{meal_details.image_url}}" alt="{{meal_details.name}}" />
+    <img src="{{meal_details.image_url}}" alt="{{meal_details.meal_name}}" />
   </div>
   <div class="detail-title-card">
     <div class="inner">
@@ -33,22 +33,6 @@ Recipe Book {% endblock %} {% block extracss %}
         <span class="detail-badge" style="background: #dcfce7; color: #15803d"
           >{{meal_details.meal_dietary_type}}</span
         >
-      </div>
-      <div class="detail-meta">
-        <div class="detail-meta-item">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-            <circle cx="9" cy="7" r="4" />
-          </svg>
-          2 servings
-        </div>
       </div>
     </div>
   </div>

@@ -1,6 +1,7 @@
 from models.Meal import Meal
 from extensions import db
 from datetime import datetime
+from flask import current_app
 import os
 
 
@@ -49,11 +50,11 @@ class MealServices:
         from services.RecipeServices import RecipeServices
 
         meal = MealServices.get_meal_by_id(meal_id)
-        ingredients = IngredientServices.get_meal_ingredients(meal_id)
-        recipes = RecipeServices.get_all_steps(meal_id)
-
         if not meal:
             return None
+
+        ingredients = IngredientServices.get_meal_ingredients(meal_id)
+        recipes = RecipeServices.get_all_steps(meal_id)
 
         return {
             "meal_name": meal.Name,
@@ -193,7 +194,7 @@ class MealServices:
         if dietary_type == 0 :
             return "HighProtein"
         if dietary_type == 1 :
-            return "Vegetarian " 
+            return "Vegetarian"
         if dietary_type == 2 :
             return "Balanced"
         
@@ -209,7 +210,7 @@ class MealServices:
     @staticmethod
     def delete_image_file(image_url):
         if image_url:
-            image_path = image_url.lstrip("/")  
+            image_path = os.path.join(current_app.root_path, image_url.lstrip("/"))
             if os.path.exists(image_path):
                 os.remove(image_path)
                 return True

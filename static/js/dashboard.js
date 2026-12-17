@@ -1,13 +1,3 @@
-var hamburger = document.getElementById('hamburger');
-var sidebar = document.getElementById('sidebar');
-
-if (hamburger && sidebar) {
-    hamburger.addEventListener('click', function() {
-        sidebar.classList.toggle('open');
-    });
-}
-
-
 var dashboardStats = {};
 
 var recentActivity = [];
@@ -137,7 +127,7 @@ function renderRecentActivity() {
                     '<i class="fa-solid fa-user"></i>' +
                 '</div>' +
                 '<div>' +
-                    '<p class="activity-item__name">' + activity.userName + '</p>' +
+                    '<p class="activity-item__name">' + escapeHtml(activity.userName) + '</p>' +
                     '<p class="activity-item__action">' + activity.action + '</p>' +
                 '</div>' +
             '</div>' +
@@ -160,7 +150,7 @@ function renderMealPlans() {
 
         item.innerHTML =
             '<div>' +
-                '<p class="plan-item__name">' + plan.name + '</p>' +
+                '<p class="plan-item__name">' + escapeHtml(plan.name) + '</p>' +
                 '<p class="plan-item__duration">' + plan.duration + '</p>' +
             '</div>' +
             '<div class="plan-icon">' +

@@ -1,5 +1,4 @@
 from extensions import db
-from datetime import datetime
 import bcrypt  
 
 
@@ -13,6 +12,9 @@ class AdminUser(db.Model):
     Username = db.Column(db.String(150), unique=True, nullable=False)
     PasswordHash = db.Column(db.String(255), nullable=False)
 
+    def set_password(self, password):
+        self.PasswordHash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+
     def check_password(self , password):
         return bcrypt.checkpw( password.encode("utf-8"), self.PasswordHash.encode("utf-8") )
 
@@ -20,6 +22,5 @@ class AdminUser(db.Model):
     def to_dict(self):
         return {
             "id": self.Id,
-            "username": self.Username,
-            "isAdmin": self.IsAdmin
+            "username": self.Username
         }

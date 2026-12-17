@@ -1,35 +1,31 @@
-from flask import Blueprint,jsonify,request,render_template,redirect
+from flask import Blueprint,render_template,request
 from services.SubscriptionServices import SubscriptionServices
 from services.MealPlanServices import MealPlanServices
-from routes.AuthRoute import login_required
 
 subscription_bp = Blueprint("subscription",__name__)
 
+
+def subscribe_form(error=None, status=200):
+    plans = MealPlanServices.get_all_meal_plans()
+    return render_template('Subscribe.html',plans = plans,error = error), status
+
+
 @subscription_bp.route("/subscribeToPlan" , methods = ['GET','POST'])
 def subscribe_to_plan():
-    from services.MealPlanServices import MealPlanServices
-
     if request.method == 'GET':
-        plans = MealPlanServices.get_all_meal_plans()
-        return render_template('Subscribe.html',plans = plans)
-    if request.method == 'POST':
-        subscriber = request.form
-   
-        username = subscriber.get("Username")
-        phone_number = subscriber.get("Phonenumber")
-        meal_plan_id = subscriber.get("Mealplanid")
-        if not username or not phone_number or not meal_plan_id:
-            return jsonify({"error": "Missing required fields"}), 400 
-        
-        meal_plan = MealPlanServices.get_meal_plan_by_id(meal_plan_id)
-        
-        meal_plan_id = int(meal_plan_id)
+        return subscribe_form()
 
+    username = request.form.get("Username", "").strip()
+    phone_number = request.form.get("Phonenumber", "").strip()
+    meal_plan_id = request.form.get("Mealplanid", "")
 
-        subscription =SubscriptionServices.subscribe_to_meal_plan(username , phone_number,meal_plan_id)
+    if not username or not phone_number or not meal_plan_id.isdigit():
+        return subscribe_form("Please fill in every field.", 400)
 
-        if not subscription:
-            return render_template("");
-        return render_template('subscribesuccess.html',username=username,meal_plan=meal_plan)
-    
+    meal_plan = MealPlanServices.get_meal_plan_by_id(int(meal_plan_id))
 
+    if meal_plan is None:
+        return subscribe_form("That meal plan doesn't exist any more. Please choose another.", 404)
+
+    SubscriptionServices.subscribe_to_meal_plan(username , phone_number,meal_plan.Id)
+    return render_template('subscribesuccess.html',username=username,phone_number=phone_number,meal_plan=meal_plan)

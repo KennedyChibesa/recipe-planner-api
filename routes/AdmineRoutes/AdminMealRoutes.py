@@ -1,13 +1,40 @@
-from flask import Blueprint, jsonify,render_template,request,redirect
+from flask import Blueprint, current_app,jsonify,render_template,request
 from services.MealSerivices import MealServices
 from routes.AuthRoute import login_required
 from werkzeug.utils import secure_filename
 import os
+import uuid
 
 UPLOAD_FOLDER = "static/images/meals"
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+ALLOWED_IMAGES = {".jpg", ".jpeg", ".png", ".webp"}
 
 admin_meals_bp = Blueprint("adminmeals", __name__)
+
+
+def save_image(file):
+    """Save an uploaded image and return its URL, or None if it isn't an allowed type."""
+    filename = secure_filename(file.filename)
+
+    if os.path.splitext(filename)[1].lower() not in ALLOWED_IMAGES:
+        return None
+
+    # a unique prefix stops two meals from overwriting each other's image
+    filename = f"{uuid.uuid4().hex}_{filename}"
+    folder = os.path.join(current_app.root_path, UPLOAD_FOLDER)
+    os.makedirs(folder, exist_ok=True)
+    file.save(os.path.join(folder, filename))
+
+    return f"/{UPLOAD_FOLDER}/{filename}"
+
+
+def meal_to_dict(meal):
+    return {
+        "id": meal.MealId,
+        "name": meal.Name,
+        "image_url": meal.ImageURL,
+        "dietary_type": MealServices.dietary_type(meal.DietaryType)
+    }
+
 
 @admin_meals_bp.route("/meals")
 @login_required
@@ -18,12 +45,6 @@ def meals_page():
 def get_all_meals():
     meals = MealServices.get_all_meals()
 
-    if not meals :
-        return jsonify({
-                "success": False,
-                "message":  "meal not found",
-                }), 404
-    
     result = []
 
     for meal in meals:
@@ -65,6 +86,12 @@ def delete_meal(id):
             "meal_plans" : result
         }), 409
     
+    if deleted["status"] != "DELETED":
+        return jsonify({
+            "success": False,
+            "message": "Could not delete the meal"
+        }), 500
+
     return jsonify({
             "success": True,
             "message": "meal deleted successfully"
@@ -75,7 +102,7 @@ def delete_meal(id):
 @login_required
 def edit_meal(meal_id):
     name = request.form.get("MealName")
-    dietary_type = request.form.get("DietaryType")
+    dietary_type = MealServices.dietary_type_reverse(request.form.get("DietaryType"))
     file = request.files.get("image")
 
     meal = MealServices.get_meal_by_id(meal_id)
@@ -86,109 +113,62 @@ def edit_meal(meal_id):
             "message": "Meal not found"
         }), 404
 
-    if not name or not dietary_type:
+    if not name or dietary_type is None:
         return jsonify({
             "success": False,
             "message": "Meal name and dietary type are required"
         }), 400
 
-    if not file or file.filename == "":
-        return jsonify({
-            "success": False,
-            "message": "Image file is required"
-        }), 400
+    # A new image is optional when editing: without one the meal keeps its image
+    old_image_url = meal.ImageURL
+    image_url = old_image_url
 
-    filename = secure_filename(file.filename)
+    if file and file.filename:
+        image_url = save_image(file)
 
-    if not filename:
-        return jsonify({
-            "success": False,
-            "message": "Invalid image filename"
-        }), 400
+        if image_url is None:
+            return jsonify({
+                "success": False,
+                "message": "The image must be a jpg, png or webp file"
+            }), 400
 
-    os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+    meal = MealServices.edit_meal(meal_id, name, dietary_type, image_url)
 
-    path = os.path.join(UPLOAD_FOLDER, filename)
-    file.save(path)
-
-    image_url = f"/static/images/meals/{filename}"
-
-    dietarytype = MealServices.dietary_type_reverse(dietary_type)
-
-    saved = MealServices.edit_meal(
-        meal_id,
-        name,
-        dietarytype,
-        image_url
-    )
-
-    if saved is None:
-        MealServices.delete_image_file(image_url)
-
-        return jsonify({
-            "success": False,
-            "message": "Failed to update meal"
-        }), 500
+    if image_url != old_image_url:
+        MealServices.delete_image_file(old_image_url)
 
     return jsonify({
         "success": True,
         "message": "Meal edited successfully",
-        "meal":{
-                    "id": meal.MealId,
-                    "name": meal.Name,
-                    "image_url": meal.ImageURL,
-                    "dietary_type":MealServices.dietary_type(meal.DietaryType)
-            }
+        "meal": meal_to_dict(meal)
     }), 200
 
-@admin_meals_bp.route("/createmeal", methods=['POST'])
+
+@admin_meals_bp.route("/createmeal", methods=["POST"])
 @login_required
 def create_meal():
-
-    meal_details = request.form
-    meal_name = meal_details.get("MealName")
-    dietary_type = meal_details.get("DietaryType")
+    name = request.form.get("MealName")
+    dietary_type = MealServices.dietary_type_reverse(request.form.get("DietaryType"))
     file = request.files.get("image")
 
-    if not meal_name or not dietary_type or not file:
+    if not name or dietary_type is None or not file or not file.filename:
         return jsonify({
-        "success": False,
-        "message": "missing field",
-        
-    }), 404
+            "success": False,
+            "message": "Name, dietary type and image are required"
+        }), 400
 
-    image_url = None
+    image_url = save_image(file)
 
-    if file and file.filename != "":
-        filename = secure_filename(file.filename)
-
-        path = os.path.join(UPLOAD_FOLDER, filename)
-        file.save(path)
-
-        image_url = "/" + path.replace("\\", "/") 
-
-        dietarytype = MealServices.dietary_type_reverse(dietary_type)
-
-        m = MealServices.add_meal(meal_name, dietarytype, image_url)
-
+    if image_url is None:
         return jsonify({
-            "success": True,
-            "message": "Meal added successfully",
-            "meal":{
-                    "id": m.MealId,
-                    "name": m.Name,
-                    "image_url": m.ImageURL,
-                    "dietary_type":MealServices.dietary_type(m.DietaryType)
-            }
-        }), 200
-    
+            "success": False,
+            "message": "The image must be a jpg, png or webp file"
+        }), 400
 
-    if not meal_name or not dietary_type or not file:
-        return jsonify({
-        "success": False,
-        "message": "image field",
-        
-    }), 404
+    meal = MealServices.add_meal(name, dietary_type, image_url)
 
-    
-    
+    return jsonify({
+        "success": True,
+        "message": "Meal added successfully",
+        "meal": meal_to_dict(meal)
+    }), 201

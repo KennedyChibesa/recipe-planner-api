@@ -1,5 +1,5 @@
 from services.RecipeServices import RecipeServices
-from flask import Blueprint,jsonify,render_template,request,redirect
+from flask import Blueprint,jsonify,render_template,request
 from routes.AuthRoute import login_required
 
 
@@ -33,13 +33,13 @@ def add_recipe (meal_id):
     step_number = recipe_details.get("StepNumber")
     instruction = recipe_details.get("Instruction")
 
-    if meal__id is None or step_number is None or instruction is None:
+    if not step_number or not instruction:
         return jsonify({
             "success": False,
             "message":  "empty field ...... input required",
             }), 400
 
-    result = RecipeServices.add_step(meal__id , step_number,instruction)
+    result = RecipeServices.add_step(meal__id , int(step_number),instruction)
 
     if result is  None:
         return jsonify({
@@ -60,7 +60,6 @@ def add_recipe (meal_id):
 
 @admin_recipe_bp.route("/<int:step_id>/editrecipe" , methods=["POST"])
 @login_required
-# @login_required
 def edit_recipe(step_id):
     recipe = RecipeServices.get_step_by_id(step_id)
 
@@ -77,13 +76,13 @@ def edit_recipe(step_id):
     step_number = recipe_details.get("StepNumber")
     instruction = recipe_details.get("Instruction")
 
-    if step_number is None or instruction is None:
+    if not step_number or not instruction:
         return jsonify({
         "success": False,
         "message":  "empty field ...... input required",
         }), 400
          
-    result = RecipeServices.edit_step(step_id, step_number,instruction)
+    result = RecipeServices.edit_step(step_id, int(step_number),instruction)
 
     if result is False:
         return jsonify({
@@ -107,7 +106,7 @@ def meal_recipe(meal_id):
     recipes = RecipeServices.get_all_steps(meal_id)
 
     if recipes is None:
-        return jsonify([{"message " : "meal not found"}])
+        return jsonify([{"message" : "meal not found"}])
     
     if recipes :
          return jsonify([{
@@ -117,7 +116,7 @@ def meal_recipe(meal_id):
         "Instruction" : recipe.Instruction
     }for recipe in recipes
     ])
-    return jsonify([{"message " : "No recipe found"}])
+    return jsonify([{"message" : "No recipe found"}])
 
 @admin_recipe_bp.route("/<int:recipe_id>/deleterecipe",methods = ["DELETE"])
 @login_required
@@ -142,20 +141,8 @@ def get_all_recipes():
 
     recipes = MealServices.all_meal_details()
 
-    if not recipes:
-        return jsonify(
-            {
-                "success": False,
-                "message" : "Recipes not founds ",
-            }, 400
-        )
-    
-
-    return jsonify(
-            {
-                "success": True,
-                "message" : "Recipes  founds ",
-                "recipes" : recipes
-            }, 400
-        )
-    
+    return jsonify({
+        "success": True,
+        "message": "Recipes found",
+        "recipes": recipes
+    }), 200

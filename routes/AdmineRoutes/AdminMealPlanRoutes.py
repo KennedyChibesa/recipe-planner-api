@@ -1,13 +1,14 @@
 
 from services.MealPlanServices import MealPlanServices
 from services.PlanMealServices import PlanMealServices
-from flask import render_template,redirect, Blueprint,request,jsonify
+from flask import render_template, Blueprint,request,jsonify
 from routes.AuthRoute import login_required
 
 admin_meal_plan_bp = Blueprint("adminmealplan" , __name__)
 
 
 @admin_meal_plan_bp.route("/mealplanpage")
+@login_required
 def meal_plan_page():
     return render_template("manage_mealplans.html")
 
@@ -18,12 +19,6 @@ def get_all_meal_plan_with_schedule():
     plans = MealPlanServices.get_all_meal_plans_with_schedule()
     meals = MealServices.get_all_meals()
 
-    if not plans or not meals:
-        return jsonify({
-                "success": False,
-                "message":  "MealPlans or Meals not found",
-                }), 404
-    
     meal_result = []
     meal_plans_result = []
 
@@ -31,7 +26,7 @@ def get_all_meal_plan_with_schedule():
             meal_result.append({
                     "id": meal["id"],
                     "name": meal["name"],
-                    "dietary_type": MealServices.dietary_type(meal["dietary_type"]),
+                    "dietary_type": meal["dietary_type"],
             })
 
     for plan in plans:
@@ -54,7 +49,7 @@ def get_all_meal_plan_with_schedule():
                 "meals" : meal_result
                 }), 200
 
-@admin_meal_plan_bp.route("/getallmealplan",methods =["Get"])
+@admin_meal_plan_bp.route("/getallmealplan",methods =["GET"])
 @login_required
 def get_all_meal_plan():
     meal_plans = MealPlanServices.get_all_meal_plans()
@@ -84,10 +79,10 @@ def get_all_meal_plan():
 def add_meal_plan():
     name = request.form.get("Name")
     description = request.form.get("Description")
-    if name is None or description is None :
+    if not name or not description:
          return jsonify({
             "success": False,
-            "message":  "Missing field not found",
+            "message":  "Name and description are required",
             }), 400
     meal_plan_created = MealPlanServices.add_meal_plan(name,description)
     if not meal_plan_created:
@@ -105,6 +100,9 @@ def add_meal_plan():
        weekly_schedule[day] = int(meal_id)
        i+= 1
     saving_schedule = PlanMealServices.save_full_week(meal_plan_created.Id,weekly_schedule)
+    if saving_schedule["status"] != "MEAL_PLAN_UPDATED":
+            # don't leave an empty plan behind when its schedule is invalid
+            MealPlanServices.delete_meal_plan(meal_plan_created.Id)
     if saving_schedule["status"] == "MEAL_PLAN_NOT_FOUND":
             return jsonify({
             "success": False,
@@ -115,10 +113,10 @@ def add_meal_plan():
                     "success": False,
                     "message": "Some days are missing"
                 }), 400
-    if saving_schedule["status"] == "MISSING_FIELD_OR_MEAL_FOUND":
+    if saving_schedule["status"] == "MEAL_NOT_FOUND":
             return jsonify({
             "success": False,
-            "message":  "Missing field or meal not found",
+            "message":  "Meal not found",
             }), 400
     if saving_schedule["status"] == "MEAL_PLAN_UPDATED":        
        plan = MealPlanServices.get_meal_plan_with_schedule(meal_plan_created.Id)
@@ -173,7 +171,7 @@ def delete_meal_plan(meal_plan_id):
     return jsonify({
                 "success": False,
                 "message": "Something went wrong"
-            }), 
+            }), 500
 
 
 @admin_meal_plan_bp.route("/<int:meal_plan_id>/editmealplan" , methods = ["POST"])
@@ -181,6 +179,11 @@ def delete_meal_plan(meal_plan_id):
 def edit_meal_plan(meal_plan_id):
         name = request.form.get("Name")
         description = request.form.get("Description")
+        if not name or not description:
+            return jsonify({
+                "success": False,
+                "message": "Name and description are required"
+            }), 400
         weekly_schedule = {}
         i = 0
         while True:

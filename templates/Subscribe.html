@@ -24,7 +24,8 @@ Meal Planner & Recipe Book
             <div class="sub-container">
                 <div class="subscribe-container">
 
-                    <form class="subscription" method="POST" action="{{ url_for('subscription.subscribe_to_plan') }}"">
+                    <form class="subscription" method="POST" action="{{ url_for('subscription.subscribe_to_plan') }}">
+                        {% if error %}<p role="alert" style="color: #dc2626">{{ error }}</p>{% endif %}
 
                         <div class="form-group">
                         <label for="fullName">Full Name *</label> <br>
@@ -38,7 +39,7 @@ Meal Planner & Recipe Book
 
                         <div class="form-group">
                         <label for="plan">Selected Plan *</label> <br>
-                        <select id="plan"  name="Mealplanid">
+                        <select id="plan"  name="Mealplanid" required>
                             <option value="" disabled selected>Choose a meal plan</option>
                             {% for plan in plans %}
                             <option  value="{{plan.Id}}">{{plan.Name}}</option>
@@ -57,7 +58,7 @@ Meal Planner & Recipe Book
                     <h4>Subscription Benefits:</h4>
                     <ul class="benefits">
                         <li><i class="fa-regular fa-circle-check fa-lg"></i> Access to all weekly meal plans</li>
-                        <li><i class="fa-regular fa-circle-check fa-lg"></i> Automatic shopping list generation</li>
+                        <li><i class="fa-regular fa-circle-check fa-lg"></i> Recipes and steps for every meal</li>
                         <li><i class="fa-regular fa-circle-check fa-lg"></i> Unlimited recipe access</li>
                         <li><i class="fa-regular fa-circle-check fa-lg"></i> Cancel or change your plan anytime</li>
                     </ul>

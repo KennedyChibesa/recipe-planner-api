@@ -1,10 +1,11 @@
-from flask import Blueprint,jsonify,render_template,request,redirect
+from flask import Blueprint,jsonify,request
 from services.IngredientServices import IngredientServices
 from routes.AuthRoute import login_required
 
 admin_ingredients_bp = Blueprint("adminingrediates",__name__)
 
 @admin_ingredients_bp.route("/<int:meal_id>/addingredient" , methods = ["POST"])
+@login_required
 def add_ingrediant(meal_id):
     ingredients_details = request.form
 
@@ -16,12 +17,19 @@ def add_ingrediant(meal_id):
         return jsonify({
             "success": False,
             "message": "missing field",
-            }), 404
+            }), 400
     
-    ingredient =  IngredientServices.add_ingredient_to_meal(meal_id,name,quantity,units)
+    ingredient =  IngredientServices.add_ingredient_to_meal(meal_id,name,int(quantity),units)
+
+    if ingredient is None:
+        return jsonify({
+            "success": False,
+            "message": "Meal not found."
+        }), 404
+
     return jsonify({
             "success": True,
-            "message": "indrediant added successfully.",
+            "message": "Ingredient added successfully.",
             "ingredient": {
                 "id": ingredient.IngredientId,
                 "meal_id": ingredient.MealId,
@@ -32,28 +40,29 @@ def add_ingrediant(meal_id):
             }), 201
 
 @admin_ingredients_bp.route("/<int:id>/deleteingredient" , methods = ["DELETE"])
-
+@login_required
 def delete_ingrediant(id):
     is_deleted = IngredientServices.delete_ingredient(id)
 
     if is_deleted is False:
          return jsonify({
             "success": False,
-            "message": "failed to delete indgrediant",
+            "message": "Ingredient not found",
             }), 404
     
     return jsonify({
             "success": True,
-            "message": "indrediant deleted successfully.",
+            "message": "Ingredient deleted successfully.",
             }), 200
 
 @admin_ingredients_bp.route("/<int:ingredient_id>/editingredient" , methods = ["POST"])
+@login_required
 def edit_ingredient(ingredient_id):
     ingredient = IngredientServices.get_ingredient(ingredient_id)
     if ingredient  is None:
          return jsonify({
         "success": False,
-        "message": "ingrediant not found",
+        "message": "Ingredient not found",
     }), 404 
     
     if request.method == "POST":
@@ -68,7 +77,7 @@ def edit_ingredient(ingredient_id):
                 "message": "Missing field."
                 }), 400
         
-        ingredient = IngredientServices.edit_ingredient(ingredient_id,name,quantity,units)
+        ingredient = IngredientServices.edit_ingredient(ingredient_id,name,int(quantity),units)
 
         if ingredient is None:
             return jsonify({
@@ -78,7 +87,7 @@ def edit_ingredient(ingredient_id):
 
         return jsonify({
             "success": True,
-            "message": "indrediant edited successfully.",
+            "message": "Ingredient edited successfully.",
             "ingredient": {
                 "id": ingredient.IngredientId,
                 "meal_id": ingredient.MealId,

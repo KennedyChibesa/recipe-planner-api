@@ -1,27 +1,25 @@
-from flask import Flask, jsonify, render_template
-from extensions import db
-from config import db_password, secret_key
+import os
 from datetime import timedelta
-import bcrypt
+
+import click
+from dotenv import load_dotenv
+from flask import Flask, jsonify, render_template
+
+from extensions import db
 
 from routes.mealRoutes import meals_bp
 from routes.SubcriptionRoute import subscription_bp
 from routes.IngredientesRoutes import ingredients_bp
-from routes.AdmineRoutes.AdminRecipeRoutes import admin_recipe_bp
 from routes.MealPlanRoute import meal_plan_bp
 from routes.AuthRoute import auth_bp
-from UI_Routes.user_route.user import user_bp
+from routes.FooterRoutes import footer_bp
+from routes.AdmineRoutes.AdminRecipeRoutes import admin_recipe_bp
 from routes.AdmineRoutes.AdminIngredientRoutes import admin_ingredients_bp
 from routes.AdmineRoutes.AdminMealRoutes import admin_meals_bp
 from routes.AdmineRoutes.AdminSubscriptionRoutes import admin_subscription_bp
 from routes.AdmineRoutes.AdminMealPlanRoutes import admin_meal_plan_bp
-from routes.FooterRoutes import footer_bp
 
-
-
-# --------------------------------------------------
 # Import all models so SQLAlchemy knows about them
-# --------------------------------------------------
 from models.Ingredient import Ingredient
 from models.Meal import Meal
 from models.Mealplan import Mealplan
@@ -31,70 +29,25 @@ from models.Subscription import Subscription
 from models.AdminUser import AdminUser
 
 
-import os
+# --------------------------------------------------
+# CONFIGURATION
+# Settings come from the environment (or a local .env file), never from the code
+# --------------------------------------------------
 
+load_dotenv()
 
 app = Flask(__name__)
-
-
-# --------------------------------------------------
-# DATABASE CONFIGURATION
-# --------------------------------------------------
-
-app.config["SQLALCHEMY_DATABASE_URI"] = (
-    f"postgresql://postgres:<password>@localhost/Recipe-Planner"
-)
-
+app.secret_key = os.environ["SECRET_KEY"]
+app.permanent_session_lifetime = timedelta(hours=2)
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ["DATABASE_URL"]
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-
-# Connect SQLAlchemy to Flask
 db.init_app(app)
 
 
 # --------------------------------------------------
-# CREATE TABLES IF THEY DON'T EXIST AND DEFAULT ADMIN
-# --------------------------------------------------
-
-with app.app_context():
-
-    # Create all database tables if they do not already exist
-    db.create_all()
-
-    # Check whether the default admin already exists
-    admin = AdminUser.query.filter_by(
-        Username="admin"
-    ).first()
-
-    # Create the admin only if it does not already exist
-    if admin is None:
-
-        hashed_password = bcrypt.hashpw(
-            "1234".encode("utf-8"),
-            bcrypt.gensalt()
-        ).decode("utf-8")
-
-        admin = AdminUser(
-            Username="admin",
-            PasswordHash=hashed_password
-        )
-
-        db.session.add(admin)
-        db.session.commit()
-
-        print("Default admin account created.")
-
-
-# --------------------------------------------------
-# SESSION CONFIGURATION
-# --------------------------------------------------
-
-app.secret_key = secret_key
-app.permanent_session_lifetime = timedelta(hours=2)
-
-
-# --------------------------------------------------
-# REGISTER BLUEPRINTS
+# PUBLIC ROUTES
 # --------------------------------------------------
 
 app.register_blueprint(meals_bp, url_prefix="/meals")
@@ -102,38 +55,19 @@ app.register_blueprint(subscription_bp, url_prefix="/subscription")
 app.register_blueprint(ingredients_bp, url_prefix="/ingrediates")
 app.register_blueprint(meal_plan_bp, url_prefix="/mealplan")
 app.register_blueprint(auth_bp, url_prefix="/auth")
-app.register_blueprint(user_bp, url_prefix="/user")
 app.register_blueprint(footer_bp, url_prefix="/footer")
 
-app.register_blueprint(
-    admin_subscription_bp,
-    url_prefix="/admin/subscription"
-)
-
-app.register_blueprint(
-    admin_ingredients_bp,
-    url_prefix="/admin/ingrediantes"
-)
-
-app.register_blueprint(
-    admin_recipe_bp,
-    url_prefix="/admin/recipe"
-)
-
-app.register_blueprint(
-    admin_meals_bp,
-    url_prefix="/admin/meals"
-)
-
-app.register_blueprint(
-    admin_meal_plan_bp,
-    url_prefix="/admin/mealplan"
-)
-
 
 # --------------------------------------------------
-# HOME ROUTE
+# ADMIN ROUTES
 # --------------------------------------------------
+
+app.register_blueprint(admin_subscription_bp, url_prefix="/admin/subscription")
+app.register_blueprint(admin_ingredients_bp, url_prefix="/admin/ingrediantes")
+app.register_blueprint(admin_recipe_bp, url_prefix="/admin/recipe")
+app.register_blueprint(admin_meals_bp, url_prefix="/admin/meals")
+app.register_blueprint(admin_meal_plan_bp, url_prefix="/admin/mealplan")
+
 
 @app.route("/")
 def index():
@@ -141,8 +75,60 @@ def index():
 
 
 # --------------------------------------------------
-# RUN APP
+# ERRORS
 # --------------------------------------------------
 
+@app.errorhandler(404)
+def not_found(error):
+    return render_template("404.html"), 404
+
+
+# int("abc") in a route means the client sent bad data, so answer 400 and not 500
+@app.errorhandler(ValueError)
+def invalid_value(error):
+    return jsonify({
+        "success": False,
+        "message": "A number field has an invalid value."
+    }), 400
+
+
+# --------------------------------------------------
+# SETUP COMMANDS
+# --------------------------------------------------
+
+@app.cli.command("init-db")
+def init_db():
+    """Create the database tables."""
+    db.create_all()
+    click.echo("Tables created.")
+
+
+@app.cli.command("create-admin")
+@click.option("--username", prompt=True)
+@click.option("--password", prompt=True, hide_input=True, confirmation_prompt=True)
+def create_admin(username, password):
+    """Create an admin user."""
+    if AdminUser.query.filter_by(Username=username).first():
+        raise click.ClickException("That username already exists.")
+
+    admin = AdminUser(Username=username)
+    admin.set_password(password)
+    db.session.add(admin)
+    db.session.commit()
+    click.echo("Admin created.")
+
+
+@app.cli.command("seed-demo")
+def seed_demo():
+    """Add sample meals, recipes and plans to an empty database."""
+    from demo_data import add_demo_data
+
+    if Meal.query.first():
+        raise click.ClickException("The database already has meals, so nothing was added.")
+
+    add_demo_data()
+    click.echo("Demo data added.")
+
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
