@@ -45,15 +45,26 @@ Built with Python, Flask and PostgreSQL.
 - PostgreSQL with Flask-SQLAlchemy
 - HTML, CSS and plain JavaScript (`fetch`) for the admin pages
 
-## How it's organised
+## Architecture
 
-| Folder | Role |
-|---|---|
-| `routes/` | Public pages and login |
-| `routes/AdmineRoutes/` | Admin pages and the JSON endpoints behind them |
-| `services/` | Business rules and database work |
-| `models/` | SQLAlchemy models |
-| `templates/`, `static/` | Pages, styles, scripts and images |
+The app uses a **layered architecture** with a service layer:
+
+```
+Browser → Routes → Services → Models → PostgreSQL
+```
+
+| Layer | Folder | Job |
+|---|---|---|
+| Presentation | `routes/`, `templates/`, `static/` | Handles requests, checks the admin login, returns pages or JSON |
+| Business logic | `services/` | Applies the rules, reads and saves data |
+| Data | `models/` | SQLAlchemy models that map to the tables |
+
+Routes call services instead of querying the database, so each rule lives in one place.
+The one exception is login, which looks up the admin user directly.
+
+Admin routes are kept apart from the public ones, in `routes/AdmineRoutes/`.
+
+How the tables relate:
 
 ```
 Meal ──< Ingredient
